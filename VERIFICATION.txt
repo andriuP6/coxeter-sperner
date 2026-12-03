@@ -1,0 +1,1172 @@
+Verified SHA-256 for 132 replay inputs
+Exact replay started 2026-12-03T03:18:45+00:00
+Python 3.12.14, compiler clang++, 6 workers
+NumPy 2.3.5 accelerates type B and D moment calculations with bounded int64 arithmetic
+
+=== A-exterior ===
+$ python3 -Bu verify_shifted_weights.py
+Shifted merge bounds verified with rational arithmetic.
+PASS: A-exterior
+
+=== A-tail ===
+$ python3 -Bu verify_window.py
+Intermediate diagnostics use rounded decimals; acceptance uses rational enclosures.
+[Part 0] Monotonicity certified and balance cross-checked on 1586 compositions of n=13 in 0.10s!
+[Part 3] Local bounds certified in 0.52s:
+  wtilde_min >= 0.53868795 (==> w > 0 everywhere!)
+  partial_i E in [-1.0152317, -0.9719856] ==> Lip(E) <= 0.0432461
+  Delta_i D   in [-0.0101998, 0.4656233] ==> Lip(D) <= 0.4758231
+[Part 4] Potentials certified in 0.06s (S=12):
+  E_drift <= 0.0036100, E_osc_exact <= 0.0163905
+  D_min(c) >= 0.2095782*j - 0.1720*(n-mu*j) - 0.2679218
+  D_max(b) <= 0.2760325*j + 0.0680183
+[Part 5] Exact T bounds certified in 9.14s (S_TAIL=60, S_CTX_U=25, S_CTX_W=8):
+  T_block_min >= -0.000000000004, |T(c)| <= T_slope * k with T_slope <= 0.2560168
+  R_1L*(x==1) in [-0.152524, 0.296463]
+  R_1L*(x==2) in [-0.001387, 0.437769]
+  R_1L*(x>=3) in [-0.023100, 0.227942]
+  R_2L*       in [-0.015609, 0.069148]
+  R_0* C1(1,1)   in [-0.256017, -0.153131]
+  R_0* C2a(1,2)  in [-0.204094, -0.011465]
+  R_0* C2b(1,>=3)in [-0.213994, 0.370151]
+  R_0* C3(2,2)   in [-0.100660, 0.233888]
+  R_0* C3(2,>=3) in [-0.030447, 0.843767]
+  R_0* C3(>=3)   in [-0.299553, 0.841284]
+
+[Part 6a] Checking ALL critical pairs (n, j) in 140 <= n <= 3000 with EXACT RATIONALS:
+  ( 140,  101) k=  39 LipT=3.420: RHS>=0.011503 LHS<=0.012126 below threshold
+  ( 143,  103) k=  40 LipT=3.470: RHS>=0.011203 LHS<=0.012033 below threshold
+  ( 144,  104) k=  40 LipT=3.470: RHS>=0.011184 LHS<=0.011483 below threshold
+  ( 147,  106) k=  41 LipT=3.481: RHS>=0.010901 LHS<=0.011294 below threshold
+  ( 150,  108) k=  42 LipT=3.529: RHS>=0.010629 LHS<=0.011216 below threshold
+  ( 151,  109) k=  42 LipT=3.529: RHS>=0.010614 LHS<=0.010711 below threshold
+  ( 154,  111) k=  43 LipT=3.540: RHS>=0.010357 LHS<=0.010557 below threshold
+  ( 155,  112) k=  43 LipT=3.540: RHS>=0.010342 LHS<=0.010111 certified
+  ( 158,  114) k=  44 LipT=3.586: RHS>=0.010177 LHS<=0.009847 certified
+  ( 161,  116) k=  45 LipT=3.596: RHS>=0.009939 LHS<=0.009730 certified
+  ( 165,  119) k=  46 LipT=3.641: RHS>=0.009627 LHS<=0.009413 certified
+  ( 168,  121) k=  47 LipT=3.650: RHS>=0.009412 LHS<=0.009307 certified
+  ( 229,  165) k=  64 LipT=4.060: RHS>=0.006753 LHS<=0.005723 certified
+  ( 290,  209) k=  81 LipT=4.359: RHS>=0.005249 LHS<=0.003962 certified
+  (3000, 2164) k= 836 LipT=7.696: RHS>=0.000458 LHS<=0.000155 certified
+
+>>> Checked 1468 critical pairs in [140, 3000]. Last failing n = 154 <<<
+    1460 critical pairs certified in [155, 3000].
+
+[Part 6b] EXACT RATIONAL ASYMPTOTIC PROOF FOR ALL n > 3000 (j >= 2164):
+  RHS * j >= 0.926875
+  LHS * j <= 0.383340
+Uniform tail margin, multiplied by j: 0.543535
+Window and tail checks completed in 23.72 seconds.
+PASS: A-tail
+
+=== A-finite ===
+$ python3 -Bu verify_small_cases.py --reproduce
+33 remaining pairs through n=154: 4 composition flows, 29 histogram certificates.
+39 28 29->28: 42+56 histograms, critical load in [997875111948, 997875111949]/1000000000000: verified
+46 33 34->33: 77+101 histograms, critical load in [999776533846, 999776533847]/1000000000000: verified
+50 36 37->36: 101+135 histograms, critical load in [995497903959, 995497903960]/1000000000000: verified
+53 38 38->39: 135+176 histograms, critical load in [1004687284705, 1004687284706]/1000000000000: verified
+57 41 42->41: 176+231 histograms, critical load in [999970000103, 999970000104]/1000000000000: verified
+64 46 47->46: 297+385 histograms, critical load in [999970000090, 999970000091]/1000000000000: verified
+68 49 50->49: 385+490 histograms, critical load in [999970000082, 999970000083]/1000000000000: verified
+71 51 51->52: 490+627 histograms, critical load in [1001805084631, 1001805084632]/1000000000000: verified
+75 54 55->54: 627+792 histograms, critical load in [999982803664, 999982803665]/1000000000000: verified
+82 59 60->59: 1002+1255 histograms, critical load in [999985647643, 999985647644]/1000000000000: verified
+86 62 63->62: 1255+1575 histograms, critical load in [999972672548, 999972672549]/1000000000000: verified
+89 64 64->65: 1575+1958 histograms, critical load in [1000090855918, 1000090855919]/1000000000000: verified
+93 67 68->67: 1958+2436 histograms, critical load in [999978225043, 999978225044]/1000000000000: verified
+100 72 73->72: 3010+3718 histograms, critical load in [999996293133, 999996293134]/1000000000000: verified
+104 75 76->75: 3718+4565 histograms, critical load in [999981647489, 999981647490]/1000000000000: verified
+107 77 78->77: 4565+5604 histograms, critical load in [999999000027, 999999000028]/1000000000000: verified
+111 80 81->80: 5604+6842 histograms, critical load in [999999000054, 999999000055]/1000000000000: verified
+114 82 82->83: 6842+8349 histograms, critical load in [1001636284848, 1001636284849]/1000000000000: verified
+118 85 86->85: 8349+10143 histograms, critical load in [999999000125, 999999000126]/1000000000000: verified
+122 88 89->88: 10143+12310 histograms, critical load in [999800000054, 999800000055]/1000000000000: verified
+125 90 91->90: 12310+14883 histograms, critical load in [999900000288, 999900000289]/1000000000000: verified
+129 93 94->93: 14883+17977 histograms, critical load in [999500000486, 999500000487]/1000000000000: verified
+132 95 95->96: 17977+21637 histograms, critical load in [1000504787565, 1000504787566]/1000000000000: verified
+136 98 99->98: 21637+26015 histograms, critical load in [999900057605, 999900057606]/1000000000000: verified
+140 101 102->101: 26015+31185 histograms, critical load in [999500005339, 999500005340]/1000000000000: verified
+143 103 104->103: 31185+37338 histograms, critical load in [999900059833, 999900059834]/1000000000000: verified
+147 106 107->106: 37338+44583 histograms, critical load in [997500893061, 997500893062]/1000000000000: verified
+150 108 108->109: 44583+53174 histograms, critical load in [1000716569740, 1000716569741]/1000000000000: verified
+154 111 112->111: 53174+63261 histograms, critical load in [998500025949, 998500025950]/1000000000000: verified
+n=10 j=7 orbits=44+20 ratio=0.98 unit=24 coarse_mass=196 fine_mass=200
+  iteration=0 max_load=1.08333
+  VERIFIED n=10 j=7 iteration=4
+n=21 j=15 orbits=19440+7752 ratio=0.990193 unit=60480 coarse_mass=20259230 fine_mass=20060544
+  iteration=0 max_load=8.4
+  VERIFIED n=21 j=15 iteration=10
+n=28 j=20 orbits=1110395+444158 ratio=0.996802 unit=3628800 coarse_mass=13731034580 fine_mass=13775093640
+  iteration=0 max_load=1.20139
+  VERIFIED n=28 j=20 iteration=15
+n=32 j=23 orbits=10080720+3945045 ratio=0.980926 unit=7257600 coarse_mass=112813343931 fine_mass=110661531594
+  iteration=0 max_load=44.4348
+  VERIFIED n=32 j=23 iteration=13
+PASS: A-finite
+
+=== B-window ===
+$ python3 -Bu replay_b.py
+Ordinary Hall ascent verified for t >= .6634
+B boundary bounds verified
+Zero-block balance examples checked by direct edge sums
+A nonterminal sum on append verified
+[Part 3] Local bounds certified in 0.53s:
+  wtilde_min >= 0.53868795 (==> w > 0 everywhere!)
+  partial_i E in [-1.0152317, -0.9719856] ==> Lip(E) <= 0.0432461
+  Delta_i D   in [-0.0101998, 0.4656233] ==> Lip(D) <= 0.4758231
+[Part 4] Potentials certified in 0.06s (S=12):
+  E_drift <= 0.0036100, E_osc_exact <= 0.0163905
+  D_min(c) >= 0.2095782*j - 0.1720*(n-mu*j) - 0.2679218
+  D_max(b) <= 0.2760325*j + 0.0680183
+Signed boundary increments and minimum edge weight verified
+[Part 5] Exact T bounds certified in 8.56s (S_TAIL=60, S_CTX_U=25, S_CTX_W=8):
+  T_block_min >= -0.000000000004, |T(c)| <= T_slope * k with T_slope <= 0.2560168
+  R_1L*(x==1) in [-0.152524, 0.296463]
+  R_1L*(x==2) in [-0.001387, 0.437769]
+  R_1L*(x>=3) in [-0.023100, 0.227942]
+  R_2L*       in [-0.015609, 0.069148]
+  R_0* C1(1,1)   in [-0.256017, -0.153131]
+  R_0* C2a(1,2)  in [-0.204094, -0.011465]
+  R_0* C2b(1,>=3)in [-0.213994, 0.370151]
+  R_0* C3(2,2)   in [-0.100660, 0.233888]
+  R_0* C3(2,>=3) in [-0.030447, 0.843767]
+  R_0* C3(>=3)   in [-0.299553, 0.841284]
+Effective Poisson inequality verified for j >= 279
+B260: j=187, verified by signed Poisson
+B261: j=188, verified by signed Poisson
+B262: j=189, verified by signed Poisson
+B264: j=190, verified by signed Poisson
+B265: j=191, verified by signed Poisson
+B266: j=192, verified by signed Poisson
+B267: j=192, verified by signed Poisson
+B268: j=193, verified by signed Poisson
+B269: j=194, verified by signed Poisson
+B270: j=195, verified by signed Poisson
+B271: j=195, verified by signed Poisson
+B272: j=196, verified by signed Poisson
+B273: j=197, verified by signed Poisson
+B274: j=197, verified by signed Poisson
+B275: j=198, verified by signed Poisson
+B276: j=199, verified by signed Poisson
+B277: j=200, verified by signed Poisson
+B278: j=200, verified by signed Poisson
+B279: j=201, verified by signed Poisson
+B280: j=202, verified by signed Poisson
+B282: j=203, verified by signed Poisson
+B283: j=204, verified by signed Poisson
+B284: j=205, verified by signed Poisson
+B285: j=205, verified by signed Poisson
+B286: j=206, verified by signed Poisson
+B287: j=207, verified by signed Poisson
+B288: j=208, verified by signed Poisson
+B289: j=208, verified by signed Poisson
+B290: j=209, verified by signed Poisson
+B291: j=210, verified by signed Poisson
+B292: j=210, verified by signed Poisson
+B293: j=211, verified by signed Poisson
+B294: j=212, verified by signed Poisson
+B295: j=213, verified by signed Poisson
+B296: j=213, verified by signed Poisson
+B297: j=214, verified by signed Poisson
+B298: j=215, verified by signed Poisson
+B300: j=216, verified by signed Poisson
+B301: j=217, verified by signed Poisson
+B302: j=218, verified by signed Poisson
+B303: j=218, verified by signed Poisson
+B304: j=219, verified by signed Poisson
+B305: j=220, verified by signed Poisson
+B306: j=221, verified by signed Poisson
+B307: j=221, verified by signed Poisson
+B308: j=222, verified by signed Poisson
+B309: j=223, verified by signed Poisson
+B310: j=223, verified by signed Poisson
+B311: j=224, verified by signed Poisson
+B312: j=225, verified by signed Poisson
+B313: j=226, verified by signed Poisson
+B314: j=226, verified by signed Poisson
+B315: j=227, verified by signed Poisson
+B316: j=228, verified by signed Poisson
+B317: j=228, verified by signed Poisson
+B318: j=229, verified by signed Poisson
+B319: j=230, verified by signed Poisson
+B320: j=231, verified by signed Poisson
+B321: j=231, verified by signed Poisson
+B322: j=232, verified by signed Poisson
+B323: j=233, verified by signed Poisson
+B325: j=234, verified by signed Poisson
+B326: j=235, verified by signed Poisson
+B327: j=236, verified by signed Poisson
+B328: j=236, verified by signed Poisson
+B329: j=237, verified by signed Poisson
+B330: j=238, verified by signed Poisson
+B331: j=239, verified by signed Poisson
+B332: j=239, verified by signed Poisson
+B333: j=240, verified by signed Poisson
+B334: j=241, verified by signed Poisson
+B335: j=241, verified by signed Poisson
+B336: j=242, verified by signed Poisson
+B337: j=243, verified by signed Poisson
+B338: j=244, verified by signed Poisson
+B339: j=244, verified by signed Poisson
+B340: j=245, verified by signed Poisson
+B341: j=246, verified by signed Poisson
+B343: j=247, verified by signed Poisson
+B344: j=248, verified by signed Poisson
+B345: j=249, verified by signed Poisson
+B346: j=249, verified by signed Poisson
+B347: j=250, verified by signed Poisson
+B348: j=251, verified by signed Poisson
+B349: j=252, verified by signed Poisson
+B350: j=252, verified by signed Poisson
+B351: j=253, verified by signed Poisson
+B352: j=254, verified by signed Poisson
+B353: j=254, verified by signed Poisson
+B354: j=255, verified by signed Poisson
+B355: j=256, verified by signed Poisson
+B356: j=257, verified by signed Poisson
+B357: j=257, verified by signed Poisson
+B358: j=258, verified by signed Poisson
+B359: j=259, verified by signed Poisson
+B361: j=260, verified by signed Poisson
+B362: j=261, verified by signed Poisson
+B363: j=262, verified by signed Poisson
+B364: j=262, verified by signed Poisson
+B365: j=263, verified by signed Poisson
+B366: j=264, verified by signed Poisson
+B367: j=265, verified by signed Poisson
+B368: j=265, verified by signed Poisson
+B369: j=266, verified by signed Poisson
+B370: j=267, verified by signed Poisson
+B371: j=267, verified by signed Poisson
+B372: j=268, verified by signed Poisson
+B373: j=269, verified by signed Poisson
+B374: j=270, verified by signed Poisson
+B375: j=270, verified by signed Poisson
+B376: j=271, verified by signed Poisson
+B377: j=272, verified by signed Poisson
+B378: j=272, verified by signed Poisson
+B379: j=273, verified by signed Poisson
+B380: j=274, verified by signed Poisson
+B381: j=275, verified by signed Poisson
+B382: j=275, verified by signed Poisson
+B383: j=276, verified by signed Poisson
+B384: j=277, verified by signed Poisson
+B386: j=278, verified by signed Poisson
+120 normalized and 0 ordinary individual Poisson margins verified.
+B168: j=121, verified by signed Poisson for ordinary Hall
+B175: j=126, verified by signed Poisson for ordinary Hall
+B193: j=139, verified by signed Poisson for ordinary Hall
+B200: j=144, verified by signed Poisson for ordinary Hall
+B207: j=149, verified by signed Poisson for ordinary Hall
+B211: j=152, verified by signed Poisson for ordinary Hall
+B218: j=157, verified by signed Poisson for ordinary Hall
+B225: j=162, verified by signed Poisson for ordinary Hall
+B229: j=165, verified by signed Poisson for ordinary Hall
+B232: j=167, verified by signed Poisson for ordinary Hall
+B236: j=170, verified by signed Poisson for ordinary Hall
+B239: j=172, verified by signed Poisson for ordinary Hall
+B243: j=175, verified by signed Poisson for ordinary Hall
+B246: j=177, verified by signed Poisson for ordinary Hall
+B250: j=180, verified by signed Poisson for ordinary Hall
+B254: j=183, verified by signed Poisson for ordinary Hall
+B257: j=185, verified by signed Poisson
+1 normalized and 16 ordinary individual Poisson margins verified.
+Type B bounded-integer moment reduction: 18 symbolic covers
+Centered fusion increment enclosed in [-0.38638250, 0.18658540]
+B106: j=76, verified by preconditioned signed Poisson
+B110: j=79, verified by preconditioned signed Poisson
+B114: j=82, verified by preconditioned signed Poisson
+B117: j=84, verified by preconditioned signed Poisson
+B121: j=87, verified by preconditioned signed Poisson
+B124: j=89, verified by preconditioned signed Poisson
+B128: j=92, verified by preconditioned signed Poisson
+B132: j=95, verified by preconditioned signed Poisson
+B135: j=97, verified by preconditioned signed Poisson
+B139: j=100, verified by preconditioned signed Poisson
+B142: j=102, verified by preconditioned signed Poisson
+B146: j=105, verified by preconditioned signed Poisson
+B150: j=108, verified by preconditioned signed Poisson
+B153: j=110, verified by preconditioned signed Poisson
+B157: j=113, verified by preconditioned signed Poisson
+B160: j=115, verified by preconditioned signed Poisson
+B164: j=118, verified by preconditioned signed Poisson
+B167: j=120, verified by preconditioned signed Poisson
+B168: j=121, verified by preconditioned signed Poisson
+B171: j=123, verified by preconditioned signed Poisson
+B175: j=126, verified by preconditioned signed Poisson
+B178: j=128, verified by preconditioned signed Poisson
+B182: j=131, verified by preconditioned signed Poisson
+B185: j=133, verified by preconditioned signed Poisson
+B189: j=136, verified by preconditioned signed Poisson
+B193: j=139, verified by preconditioned signed Poisson
+B196: j=141, verified by preconditioned signed Poisson
+B200: j=144, verified by preconditioned signed Poisson
+B203: j=146, verified by preconditioned signed Poisson
+B207: j=149, verified by preconditioned signed Poisson
+B211: j=152, verified by preconditioned signed Poisson
+B214: j=154, verified by preconditioned signed Poisson
+B218: j=157, verified by preconditioned signed Poisson
+B221: j=159, verified by preconditioned signed Poisson
+B225: j=162, verified by preconditioned signed Poisson
+B228: j=164, verified by preconditioned signed Poisson
+PASS: B-window
+
+=== B-fibres ===
+$ python3 -Bu descenso_b.py 81 259
+[Part 3] Local bounds certified in 0.51s:
+  wtilde_min >= 0.53868795 (==> w > 0 everywhere!)
+  partial_i E in [-1.0152317, -0.9719856] ==> Lip(E) <= 0.0432461
+  Delta_i D   in [-0.0101998, 0.4656233] ==> Lip(D) <= 0.4758231
+[Part 4] Potentials certified in 0.06s (S=12):
+  E_drift <= 0.0036100, E_osc_exact <= 0.0163905
+  D_min(c) >= 0.2095782*j - 0.1720*(n-mu*j) - 0.2679218
+  D_max(b) <= 0.2760325*j + 0.0680183
+[Part 5] Exact T bounds certified in 8.65s (S_TAIL=60, S_CTX_U=25, S_CTX_W=8):
+  T_block_min >= -0.000000000004, |T(c)| <= T_slope * k with T_slope <= 0.2560168
+  R_1L*(x==1) in [-0.152524, 0.296463]
+  R_1L*(x==2) in [-0.001387, 0.437769]
+  R_1L*(x>=3) in [-0.023100, 0.227942]
+  R_2L*       in [-0.015609, 0.069148]
+  R_0* C1(1,1)   in [-0.256017, -0.153131]
+  R_0* C2a(1,2)  in [-0.204094, -0.011465]
+  R_0* C2b(1,>=3)in [-0.213994, 0.370151]
+  R_0* C3(2,2)   in [-0.100660, 0.233888]
+  R_0* C3(2,>=3) in [-0.030447, 0.843767]
+  R_0* C3(>=3)   in [-0.299553, 0.841284]
+B150: j=108, verified by transfers between fibres
+B168: j=121, verified by transfers between fibres
+B193: j=139, verified by transfers between fibres
+B211: j=152, verified by transfers between fibres
+B229: j=165, verified by transfers between fibres
+B236: j=170, verified by transfers between fibres
+B254: j=183, verified by transfers between fibres
+7 descents verified.
+PASS: B-fibres
+
+=== B-finite ===
+$ python3 -Bu reticulo_caras.py B --window 1 26
+B1: no adjacent pair in the window
+B2: j=1, verified by exact normalized flow
+B3: j=2, verified by exact normalized flow
+B4: j=3, verified by exact normalized flow
+B5: j=3, verified by exact normalized flow
+B6: j=4, verified by exact normalized flow
+B7: j=5, verified by exact normalized flow
+B8: j=6, verified by exact normalized flow
+B9: j=6, verified by exact normalized flow
+B10: j=7, verified by exact normalized flow
+B11: j=8, verified by exact normalized flow
+B12: j=8, verified by exact normalized flow
+B13: j=9, verified by exact normalized flow
+B14: j=10, verified by exact normalized flow
+B15: j=11, verified by exact normalized flow
+B16: j=11, verified by exact normalized flow
+B17: j=12, verified by exact normalized flow
+B18: j=13, verified by exact normalized flow
+B19: no adjacent pair in the window
+B20: j=14, verified by exact normalized flow
+B21: j=15, verified by exact normalized flow
+B22: j=16, verified by exact normalized flow
+B23: j=16, verified by exact normalized flow
+B24: j=17, verified by exact normalized flow
+B25: j=18, verified by exact normalized flow
+B26: j=19, verified by exact normalized flow
+$ clang++ -O3 -std=c++20 flujo_caras_b.cpp -o verify-orbit-flow
+$ ./verify-orbit-flow 27 19
+n=27 j=19 ratio=0.991089 unit=928972800 scaled masses=3447799091002,3478796929440
+iteration 0 max load 1.20139
+VERIFIED B27 j=19 iteration=11
+$ ./verify-orbit-flow 28 20
+n=28 j=20 ratio=0.95041 unit=928972800 scaled masses=5009689959770,4761259377600
+iteration 0 max load 312.381
+VERIFIED B28 j=20 iteration=9
+$ ./verify-orbit-flow 31 22
+n=31 j=22 ratio=0.985821 unit=3715891200 scaled masses=56685275667436,55881540978664
+iteration 0 max load 855.739
+VERIFIED B31 j=22 iteration=15
+$ python3 -Bu histogramas_b.py check certificados_histogramas_b/B35-25.json certificados_histogramas_b/B38-27.json certificados_histogramas_b/B42-30.json certificados_histogramas_b/B45-32.json certificados_histogramas_b/B49-35.json certificados_histogramas_b/B52-37.json certificados_histogramas_b/B53-38.json certificados_histogramas_b/B56-40.json certificados_histogramas_b/B60-43.json certificados_histogramas_b/B63-45.json certificados_histogramas_b/B67-48.json certificados_histogramas_b/B70-50.json certificados_histogramas_b/B71-51.json certificados_histogramas_b/B74-53.json certificados_histogramas_b/B78-56.json certificados_histogramas_b/B88-63.json certificados_histogramas_b/B89-64.json
+B35 j=25 descending: VERIFIED, critical load 0.970623904
+B38 j=27 descending: VERIFIED, critical load 0.999766437
+B42 j=30 descending: VERIFIED, critical load 0.984908833
+B45 j=32 ascending: VERIFIED, critical load 1.002769733
+B49 j=35 descending: VERIFIED, critical load 0.996526377
+B52 j=37 ascending: VERIFIED, critical load 1.008061949
+B53 j=38 descending: VERIFIED, critical load 0.985653712
+B56 j=40 descending: VERIFIED, critical load 0.995644457
+B60 j=43 descending: VERIFIED, critical load 0.996561023
+B63 j=45 ascending: VERIFIED, critical load 1.000138899
+B67 j=48 descending: VERIFIED, critical load 0.990414514
+B70 j=50 ascending: VERIFIED, critical load 1.004338437
+B71 j=51 descending: VERIFIED, critical load 0.998262618
+B74 j=53 descending: VERIFIED, critical load 0.997683150
+B78 j=56 descending: VERIFIED, critical load 0.991193623
+B88 j=63 ascending: VERIFIED, critical load 1.002115421
+B89 j=64 descending: VERIFIED, critical load 0.994945325
+$ python3 -Bu histogramas_marcados_b.py check certificados_histogramas_b/B85-61-marcado.json.gz
+B85 j=61 descending: VERIFIED, critical load 0.998909785
+$ python3 -Bu histogramas_combinados_b.py certificados_histogramas_b/B103-74-combinado.json.gz certificados_histogramas_b/B110-79-combinado.json.gz certificados_histogramas_b/B114-82-combinado.json.gz certificados_histogramas_b/B121-87-combinado.json.gz certificados_histogramas_b/B132-95-combinado.json.gz certificados_histogramas_b/B81-58-combinado.json.gz certificados_histogramas_b/B92-66-combinado.json.gz certificados_histogramas_b/B96-69-combinado.json.gz certificados_histogramas_b/B99-71-combinado.json.gz
+B103 j=74: fine bound 99999999411243, coarse limit 99999235780406, scale 99999989411243
+B110 j=79: fine bound 9999999932018849600241664, coarse limit 9999900002286151665163556, scale 9999999000000000000000000
+B114 j=82: fine bound 9999999937745214823727104, coarse limit 9999902944983965286504800, scale 9999999000000000000000000
+B121 j=87: fine bound 9999999999999829482307584, coarse limit 9999900000000180658110464, scale 9999999000000000000000000
+B132 j=95: fine bound 9999999999999918580170752, coarse limit 9999900000000162317185024, scale 9999999000000000000000000
+B81 j=58: fine bound 99999999999954, coarse limit 99999000021400, scale 99999999999954
+B92 j=66: fine bound 99999999999957, coarse limit 99999000230332, scale 99999999999957
+B96 j=69: fine bound 99999999999945, coarse limit 99999001274346, scale 99999999999945
+B99 j=71: fine bound 9999991999999955378896896, coarse limit 9999930000178233097286656, scale 9999990000000000000000000
+PASS: B-finite
+
+=== D-window ===
+$ python3 -Bu ventana_critica_d.py --finite-window 4 665 --full-crossed --write-inventory D-inventory.txt
+Ordinary Hall ascent in type D verified for t >= .965
+Type D ascending Hall for t >= 771/1000: verified 1575 inequalities (required t <= 0.770998122)
+T0: E_D minus its bulk balance in [-0.00024063, 0.00302613]
+T1: E_D minus its bulk balance in [-0.01750021, 0.00453919]
+T2: E_D minus its bulk balance in [-0.04269504, 0.01665366]
+T2 with previous size 16 and terminal size 1: -0.03153213
+interior: aggregate weight >= 0.53868795
+T0: aggregate weight >= 0.53868795
+T1: aggregate weight >= 0.51134752
+T2: aggregate weight >= 0.39769504
+from zero: aggregate weight >= 0.62183770
+T2 terminal split of size 20 into 19 and 1: aggregate weight 0.42731510
+[Part 4] Potentials certified in 0.04s (S=12):
+  E_drift <= 0.0036100, E_osc_exact <= 0.0163905
+  D_min(c) >= 0.2095782*j - 0.1720*(n-mu*j) - 0.2679218
+  D_max(b) <= 0.2760325*j + 0.0680183
+[Part 3] Local bounds certified in 0.55s:
+  wtilde_min >= 0.53868795 (==> w > 0 everywhere!)
+  partial_i E in [-1.0152317, -0.9719856] ==> Lip(E) <= 0.0432461
+  Delta_i D   in [-0.0101998, 0.4656233] ==> Lip(D) <= 0.4758231
+Type D joint load bounds at the ratio endpoints verified
+Cover load increment in [-0.098361657, 0.693080388]
+Mixed exchange load change < 51/100 (enclosure 0.508884277)
+Strict Poisson margin in type D verified for all j >= 650000
+Type D boundary comparison gives .20957*j-.710 <= D <= .276033*j+.700
+T2 terminal size >= 14: load increment < 1/8 (enclosure 0.124404263)
+T2 terminal size >= 20: load increment < 89/1000 (enclosure 0.088860183)
+T0 moment centered at 4/5: [-0.34838180, 0.15045970]
+T1 moment centered at 4/5: [-0.34451700, 0.15398970]
+T2 moment centered at 4/5: [-0.58872420, 0.26222220]
+Type D fusion moment <= 2153/5000*D+11/125 (offset 0.087203077); boundary loss < 73/500 (enclosure 0.145602086)
+Shared insertion weight change in type D: ordinary < 0.553794325, zero extraction < 0.924645386
+T0 moment centered at 3/5: [-0.26231350, 0.14604360]
+T1 moment centered at 3/5: [-0.26560590, 0.15078060]
+T2 moment centered at 3/5: [-0.43880950, 0.29011320]
+Ordinary exchange moment centered at 3/5 bounded by 627/1000 (enclosure 0.62616920)
+Mixed exchange moment centered at 3/5 bounded by 197/500 (enclosure 0.39353750)
+Ordinary exchange moment centered at 4/5 bounded by 147/200 (enclosure 0.73348730)
+Mixed exchange moment centered at 4/5 bounded by 243/500 (enclosure 0.48505050)
+T0 moment centered at 1: [-0.43445000, 0.16484110]
+T1 moment centered at 1: [-0.42342820, 0.16763910]
+T2 moment centered at 1: [-0.73863900, 0.27687660]
+Ordinary exchange moment centered at 1 bounded by 899/1000 (enclosure 0.89803200)
+Mixed exchange moment centered at 1 bounded by 577/1000 (enclosure 0.57656330)
+Refined Poisson margin in type D verified for all j >= 17000
+Crossed Poisson margin for 480 <= j <= 483: requires 0.33458298, theta >= 0.34013027
+Crossed Poisson margin for 484 <= j <= 490: requires 0.33390949, theta >= 0.33960541
+Crossed Poisson margin for 491 <= j <= 500: requires 0.33275897, theta >= 0.33892339
+Crossed Poisson margin for 501 <= j <= 520: requires 0.33117466, theta >= 0.33776553
+Crossed Poisson margin for 521 <= j <= 575: requires 0.32819954, theta >= 0.33446808
+Crossed Poisson margin for 576 <= j <= 650: requires 0.32114144, theta >= 0.33074905
+Crossed Poisson margin for 651 <= j <= 800: requires 0.31353155, theta >= 0.32482635
+Crossed Poisson margin for 801 <= j <= 1100: requires 0.30275461, theta >= 0.31666992
+Crossed Poisson margin for 1101 <= j <= 1700: requires 0.29026133, theta >= 0.30699055
+Crossed Poisson margin for 1701 <= j <= 3000: requires 0.27873944, theta >= 0.29676906
+Crossed Poisson margin for 3001 <= j <= 6000: requires 0.26974672, theta >= 0.28729294
+Crossed Poisson margin for 6001 <= j <= 11000: requires 0.26394281, theta >= 0.28113016
+Crossed Poisson margin for 11001 <= j <= 16999: requires 0.26132435, theta >= 0.27766458
+Type D normalized critical window for n >= 666 (j >= 480)
+Crossed Poisson margin for 214 <= j <= 217: requires 0.36955089, theta >= 0.37069371
+Crossed Poisson margin for 218 <= j <= 227: requires 0.36746643, theta >= 0.36870537
+Crossed Poisson margin for 228 <= j <= 256: requires 0.36260004, theta >= 0.36374864
+Crossed Poisson margin for 257 <= j <= 349: requires 0.35058033, theta >= 0.35159467
+Crossed Poisson margin for 350 <= j <= 479: requires 0.32445104, theta >= 0.34030882
+Type D normalized critical window for n >= 297 (j >= 214)
+D53 j=38: ordinary Hall, threshold ratio 0.849598141
+D60 j=43: ordinary Hall, threshold ratio 0.927587928
+D71 j=51: ordinary Hall, threshold ratio 0.592717769
+D73 j=52: ordinary Hall, threshold ratio 0.908988184
+D78 j=56: ordinary Hall, threshold ratio 0.768136419
+D84 j=60: ordinary Hall, threshold ratio 0.967081748
+D85 j=61: ordinary Hall, threshold ratio 0.911880839
+D89 j=64: ordinary Hall, threshold ratio 0.492881173
+D91 j=65: ordinary Hall, threshold ratio 0.833066926
+D92 j=66: ordinary Hall, threshold ratio 0.972565280
+D96 j=69: ordinary Hall, threshold ratio 0.650978241
+D98 j=70: ordinary Hall, threshold ratio 0.668086036
+D99 j=71: ordinary Hall, threshold ratio 0.965859449
+D102 j=73: ordinary Hall, threshold ratio 0.973881781
+D103 j=74: ordinary Hall, threshold ratio 0.795105250
+D109 j=78: ordinary Hall, threshold ratio 0.814897068
+D110 j=79: ordinary Hall, threshold ratio 0.831693704
+D113 j=81: ordinary Hall, threshold ratio 0.972355281
+D114 j=82: ordinary Hall, threshold ratio 0.593521077
+D116 j=83: ordinary Hall, threshold ratio 0.676678676
+D117 j=84: ordinary Hall, threshold ratio 0.976580416
+D120 j=86: ordinary Hall, threshold ratio 0.951307533
+D121 j=87: ordinary Hall, threshold ratio 0.726459823
+D124 j=89: ordinary Hall, threshold ratio 0.998861231
+D127 j=91: ordinary Hall, threshold ratio 0.814887744
+D128 j=92: ordinary Hall, threshold ratio 0.843605578
+D131 j=94: ordinary Hall, threshold ratio 0.975102197
+D132 j=95: ordinary Hall, threshold ratio 0.561117661
+D134 j=96: ordinary Hall, threshold ratio 0.693998527
+D135 j=97: ordinary Hall, threshold ratio 0.951693776
+D138 j=99: ordinary Hall, threshold ratio 0.943363734
+D139 j=100: ordinary Hall, threshold ratio 0.677193060
+D142 j=102: ordinary Hall, threshold ratio 0.956886628
+D145 j=104: ordinary Hall, threshold ratio 0.822642500
+D146 j=105: ordinary Hall, threshold ratio 0.784645320
+D149 j=107: ordinary Hall, threshold ratio 0.978110716
+D150 j=108: ordinary Hall, threshold ratio 0.536083765
+D152 j=109: ordinary Hall, threshold ratio 0.714134063
+D153 j=110: ordinary Hall, threshold ratio 0.884814574
+D156 j=112: ordinary Hall, threshold ratio 0.943080598
+D157 j=113: ordinary Hall, threshold ratio 0.641922567
+D159 j=114: ordinary Hall, threshold ratio 0.615932444
+D160 j=115: ordinary Hall, threshold ratio 0.978487326
+D163 j=117: ordinary Hall, threshold ratio 0.834046676
+D164 j=118: ordinary Hall, threshold ratio 0.740879151
+D167 j=120: normalized, threshold ratio 0.987291050
+D168 j=121: normalized, threshold ratio 0.987016215
+D170 j=122: ordinary Hall, threshold ratio 0.734934765
+D171 j=123: ordinary Hall, threshold ratio 0.833826350
+D174 j=125: ordinary Hall, threshold ratio 0.946899421
+D175 j=126: normalized, threshold ratio 0.988749908
+D177 j=127: ordinary Hall, threshold ratio 0.644453829
+D178 j=128: ordinary Hall, threshold ratio 0.921463709
+D181 j=130: ordinary Hall, threshold ratio 0.847011990
+D182 j=131: normalized, threshold ratio 0.990545603
+D185 j=133: normalized, threshold ratio 0.979702260
+D188 j=135: ordinary Hall, threshold ratio 0.755359305
+D189 j=136: normalized, threshold ratio 0.992364847
+D192 j=138: ordinary Hall, threshold ratio 0.952946235
+D193 j=139: normalized, threshold ratio 0.960987843
+D195 j=140: ordinary Hall, threshold ratio 0.671153826
+D196 j=141: normalized, threshold ratio 0.994490252
+D199 j=143: ordinary Hall, threshold ratio 0.860480240
+D200 j=144: normalized, threshold ratio 0.964119356
+D203 j=146: normalized, threshold ratio 0.996587347
+D206 j=148: ordinary Hall, threshold ratio 0.775063238
+D207 j=149: normalized, threshold ratio 0.967154906
+D210 j=151: normalized, threshold ratio 0.998648733
+D211 j=152: normalized, threshold ratio 0.938956431
+D213 j=153: ordinary Hall, threshold ratio 0.695992480
+D214 j=154: normalized, threshold ratio 0.970213246
+D217 j=156: ordinary Hall, threshold ratio 0.874916438
+D218 j=157: normalized, threshold ratio 0.942937744
+D221 j=159: normalized, threshold ratio 0.973309058
+D224 j=161: ordinary Hall, threshold ratio 0.793752602
+D225 j=162: normalized, threshold ratio 0.946776622
+D228 j=164: normalized, threshold ratio 0.976300503
+D229 j=165: normalized, threshold ratio 0.921261917
+D231 j=166: ordinary Hall, threshold ratio 0.719095948
+D232 j=167: normalized, threshold ratio 0.950468886
+D235 j=169: normalized, threshold ratio 0.979237084
+D236 j=170: normalized, threshold ratio 0.925643427
+D238 j=171: ordinary Hall, threshold ratio 0.649474877
+D239 j=172: normalized, threshold ratio 0.954172100
+D242 j=174: normalized, threshold ratio 0.982243415
+D243 j=175: normalized, threshold ratio 0.930010386
+D246 j=177: normalized, threshold ratio 0.957796006
+D249 j=179: normalized, threshold ratio 0.985146488
+D250 j=180: normalized, threshold ratio 0.934205502
+D253 j=182: normalized, threshold ratio 0.961285079
+D254 j=183: normalized, threshold ratio 0.911426612
+D256 j=184: normalized, threshold ratio 0.987950174
+D257 j=185: normalized, threshold ratio 0.938237803
+D260 j=187: normalized, threshold ratio 0.964699071
+D261 j=188: normalized, threshold ratio 0.916013457
+D264 j=190: normalized, threshold ratio 0.942255312
+D267 j=192: normalized, threshold ratio 0.968115279
+D268 j=193: normalized, threshold ratio 0.920541613
+D271 j=195: normalized, threshold ratio 0.946157834
+D272 j=196: normalized, threshold ratio 0.899522110
+D274 j=197: normalized, threshold ratio 0.971409121
+D275 j=198: normalized, threshold ratio 0.924897024
+D278 j=200: normalized, threshold ratio 0.949916267
+D279 j=201: normalized, threshold ratio 0.904299478
+D282 j=203: normalized, threshold ratio 0.929088930
+D285 j=205: normalized, threshold ratio 0.953568649
+D286 j=206: normalized, threshold ratio 0.908925258
+D289 j=208: normalized, threshold ratio 0.933229642
+D290 j=209: normalized, threshold ratio 0.889407117
+D292 j=210: normalized, threshold ratio 0.957210266
+D293 j=211: normalized, threshold ratio 0.913493646
+D296 j=213: normalized, threshold ratio 0.937264167
+D297 j=214: normalized, threshold ratio 0.894333635
+D299 j=215: normalized, threshold ratio 0.960724151
+D300 j=216: normalized, threshold ratio 0.917896164
+D303 j=218: normalized, threshold ratio 0.941155427
+D304 j=219: normalized, threshold ratio 0.899080937
+D307 j=221: normalized, threshold ratio 0.922141436
+D310 j=223: normalized, threshold ratio 0.944910659
+D311 j=224: normalized, threshold ratio 0.903658417
+D314 j=226: normalized, threshold ratio 0.926292321
+D315 j=227: normalized, threshold ratio 0.885736370
+D317 j=228: normalized, threshold ratio 0.948656131
+D318 j=229: normalized, threshold ratio 0.908189230
+D321 j=231: normalized, threshold ratio 0.930370211
+D322 j=232: normalized, threshold ratio 0.890572182
+D325 j=234: normalized, threshold ratio 0.912572144
+D328 j=236: normalized, threshold ratio 0.934310383
+D329 j=237: normalized, threshold ratio 0.895242245
+D332 j=239: normalized, threshold ratio 0.916806958
+D333 j=240: normalized, threshold ratio 0.878361886
+D335 j=241: normalized, threshold ratio 0.938119550
+D336 j=242: normalized, threshold ratio 0.899754811
+D339 j=244: normalized, threshold ratio 0.920900926
+D340 j=245: normalized, threshold ratio 0.883136350
+D343 j=247: normalized, threshold ratio 0.904169907
+D346 j=249: normalized, threshold ratio 0.924967332
+D347 j=250: normalized, threshold ratio 0.887855168
+D350 j=252: normalized, threshold ratio 0.908493672
+D351 j=253: normalized, threshold ratio 0.871940719
+D353 j=254: normalized, threshold ratio 0.928903950
+D354 j=255: normalized, threshold ratio 0.892421888
+D357 j=257: normalized, threshold ratio 0.912679406
+D358 j=258: normalized, threshold ratio 0.876737142
+D360 j=259: normalized, threshold ratio 0.932716505
+D361 j=260: normalized, threshold ratio 0.896843381
+D364 j=262: normalized, threshold ratio 0.916733536
+D365 j=263: normalized, threshold ratio 0.881381798
+D368 j=265: normalized, threshold ratio 0.901126397
+D371 j=267: normalized, threshold ratio 0.920697760
+D372 j=268: normalized, threshold ratio 0.885916025
+D375 j=270: normalized, threshold ratio 0.905357312
+D376 j=271: normalized, threshold ratio 0.871063762
+D378 j=272: normalized, threshold ratio 0.924597780
+D379 j=273: normalized, threshold ratio 0.890365790
+D382 j=275: normalized, threshold ratio 0.909470769
+D383 j=276: normalized, threshold ratio 0.875711175
+D386 j=278: normalized, threshold ratio 0.894681932
+D389 j=280: normalized, threshold ratio 0.913461890
+D390 j=281: normalized, threshold ratio 0.880219825
+D393 j=283: normalized, threshold ratio 0.898870337
+D394 j=284: normalized, threshold ratio 0.866073516
+D396 j=285: normalized, threshold ratio 0.917336008
+D397 j=286: normalized, threshold ratio 0.884595795
+D400 j=288: normalized, threshold ratio 0.902944404
+D401 j=289: normalized, threshold ratio 0.870635408
+D404 j=291: normalized, threshold ratio 0.888891210
+D407 j=293: normalized, threshold ratio 0.906972050
+D408 j=294: normalized, threshold ratio 0.875134071
+D411 j=296: normalized, threshold ratio 0.893095021
+D412 j=297: normalized, threshold ratio 0.861663537
+D414 j=298: normalized, threshold ratio 0.910886229
+D415 j=299: normalized, threshold ratio 0.879505702
+D418 j=301: normalized, threshold ratio 0.897181046
+D419 j=302: normalized, threshold ratio 0.866195057
+D421 j=303: normalized, threshold ratio 0.914691640
+D422 j=304: normalized, threshold ratio 0.883755579
+D425 j=306: normalized, threshold ratio 0.901154141
+D426 j=307: normalized, threshold ratio 0.870601182
+D429 j=309: normalized, threshold ratio 0.887888695
+D432 j=311: normalized, threshold ratio 0.905028599
+D433 j=312: normalized, threshold ratio 0.874896400
+D436 j=314: normalized, threshold ratio 0.891953143
+D437 j=315: normalized, threshold ratio 0.862183106
+D439 j=316: normalized, threshold ratio 0.908857873
+D440 j=317: normalized, threshold ratio 0.879133064
+D443 j=319: normalized, threshold ratio 0.895933481
+D444 j=320: normalized, threshold ratio 0.866560802
+D447 j=322: normalized, threshold ratio 0.883257807
+D450 j=324: normalized, threshold ratio 0.899809388
+D451 j=325: normalized, threshold ratio 0.870823600
+D454 j=327: normalized, threshold ratio 0.887274989
+D455 j=328: normalized, threshold ratio 0.858623890
+D457 j=329: normalized, threshold ratio 0.903584905
+D458 j=330: normalized, threshold ratio 0.874975947
+D461 j=332: normalized, threshold ratio 0.891188747
+D462 j=333: normalized, threshold ratio 0.862905569
+D465 j=335: normalized, threshold ratio 0.879022532
+D468 j=337: normalized, threshold ratio 0.895033319
+D469 j=338: normalized, threshold ratio 0.867107796
+D472 j=340: normalized, threshold ratio 0.883024956
+D473 j=341: normalized, threshold ratio 0.855408791
+D475 j=342: normalized, threshold ratio 0.898810803
+D476 j=343: normalized, threshold ratio 0.871233115
+D479 j=345: normalized, threshold ratio 0.886928104
+D480 j=346: normalized, threshold ratio 0.859651877
+D482 j=347: normalized, threshold ratio 0.902495164
+D483 j=348: normalized, threshold ratio 0.875256760
+D486 j=350: normalized, threshold ratio 0.890735614
+D487 j=351: normalized, threshold ratio 0.863791071
+D490 j=353: normalized, threshold ratio 0.879182432
+D493 j=355: normalized, threshold ratio 0.894450946
+D494 j=356: normalized, threshold ratio 0.867830132
+D497 j=358: normalized, threshold ratio 0.883013657
+D498 j=359: normalized, threshold ratio 0.856673421
+D500 j=360: normalized, threshold ratio 0.898088093
+D501 j=361: normalized, threshold ratio 0.871783019
+D504 j=363: normalized, threshold ratio 0.886790258
+D505 j=364: normalized, threshold ratio 0.860758185
+D508 j=366: normalized, threshold ratio 0.875683309
+D511 j=368: normalized, threshold ratio 0.890493820
+D512 j=369: normalized, threshold ratio 0.864762355
+D515 j=371: normalized, threshold ratio 0.879493022
+D516 j=372: normalized, threshold ratio 0.854022676
+D518 j=373: normalized, threshold ratio 0.894111832
+D519 j=374: normalized, threshold ratio 0.868674127
+D522 j=376: normalized, threshold ratio 0.883215271
+D523 j=377: normalized, threshold ratio 0.858032575
+D526 j=379: normalized, threshold ratio 0.872496653
+D529 j=381: normalized, threshold ratio 0.886853026
+D530 j=382: normalized, threshold ratio 0.861951575
+D533 j=384: normalized, threshold ratio 0.876232948
+D534 j=385: normalized, threshold ratio 0.851575779
+D536 j=386: normalized, threshold ratio 0.890419460
+D537 j=387: normalized, threshold ratio 0.865792775
+D540 j=389: normalized, threshold ratio 0.879918817
+D541 j=390: normalized, threshold ratio 0.855530259
+D543 j=391: normalized, threshold ratio 0.893942569
+D544 j=392: normalized, threshold ratio 0.869583694
+D547 j=394: normalized, threshold ratio 0.883536194
+D548 j=395: normalized, threshold ratio 0.859410138
+D551 j=397: normalized, threshold ratio 0.873291914
+D554 j=399: normalized, threshold ratio 0.887075028
+D555 j=400: normalized, threshold ratio 0.863205902
+D558 j=402: normalized, threshold ratio 0.876920106
+D559 j=403: normalized, threshold ratio 0.853274451
+D561 j=404: normalized, threshold ratio 0.890537846
+D562 j=405: normalized, threshold ratio 0.866920254
+D565 j=407: normalized, threshold ratio 0.880470829
+D566 j=408: normalized, threshold ratio 0.857071881
+D569 j=410: normalized, threshold ratio 0.870555778
+D572 j=412: normalized, threshold ratio 0.883949417
+D573 j=413: normalized, threshold ratio 0.860792028
+D576 j=415: normalized, threshold ratio 0.874137893
+D577 j=416: normalized, threshold ratio 0.851190114
+D579 j=417: normalized, threshold ratio 0.887393038
+D580 j=418: normalized, threshold ratio 0.864471316
+D583 j=420: normalized, threshold ratio 0.877662925
+D584 j=421: normalized, threshold ratio 0.854946439
+D587 j=423: normalized, threshold ratio 0.868074964
+D590 j=425: normalized, threshold ratio 0.881115796
+D591 j=426: normalized, threshold ratio 0.858626007
+D594 j=428: normalized, threshold ratio 0.871605279
+D595 j=429: normalized, threshold ratio 0.849312997
+D597 j=430: normalized, threshold ratio 0.884498696
+D598 j=431: normalized, threshold ratio 0.862231143
+D601 j=433: normalized, threshold ratio 0.875064471
+D602 j=434: normalized, threshold ratio 0.852990425
+D604 j=435: normalized, threshold ratio 0.887813726
+D605 j=436: normalized, threshold ratio 0.865764081
+D608 j=438: normalized, threshold ratio 0.878454666
+D609 j=439: normalized, threshold ratio 0.856594647
+D612 j=441: normalized, threshold ratio 0.869235699
+D613 j=442: normalized, threshold ratio 0.847561894
+D615 j=443: normalized, threshold ratio 0.881804748
+D616 j=444: normalized, threshold ratio 0.860154007
+D619 j=446: normalized, threshold ratio 0.872666044
+D620 j=447: normalized, threshold ratio 0.851197637
+D622 j=448: normalized, threshold ratio 0.885098687
+D623 j=449: normalized, threshold ratio 0.863653051
+D626 j=451: normalized, threshold ratio 0.876029990
+D627 j=452: normalized, threshold ratio 0.854763146
+D630 j=454: normalized, threshold ratio 0.867084755
+D633 j=456: normalized, threshold ratio 0.879329443
+D634 j=457: normalized, threshold ratio 0.858260433
+D637 j=459: normalized, threshold ratio 0.870451041
+D638 j=460: normalized, threshold ratio 0.849554546
+D640 j=461: normalized, threshold ratio 0.882566237
+D641 j=462: normalized, threshold ratio 0.861691434
+D644 j=464: normalized, threshold ratio 0.873753760
+D645 j=465: normalized, threshold ratio 0.853048212
+D648 j=467: normalized, threshold ratio 0.865058014
+D651 j=469: normalized, threshold ratio 0.877002590
+D652 j=470: normalized, threshold ratio 0.856484367
+D655 j=472: normalized, threshold ratio 0.868385608
+D656 j=473: normalized, threshold ratio 0.848030490
+D658 j=474: normalized, threshold ratio 0.880215416
+D659 j=475: normalized, threshold ratio 0.859880620
+D662 j=477: normalized, threshold ratio 0.871660100
+D663 j=478: normalized, threshold ratio 0.851485416
+Finite type D window: 300/322 pairs certified at j >= 25
+D81 j=58: VERIFIED, fine limit 1.000000000000, coarse limit 0.999995961367
+D92 j=66: VERIFIED, fine limit 1.000000000000, coarse limit 0.999995959919
+Type D Hall inventory: 0 unresolved pairs
+PASS: D-window
+
+=== finite-and-products ===
+$ python3 -Bu complejos.py --strong-tail exceptional D4 D5 D6 D7 D8 D9 D10 D11 D12 D13 D14 D15 D16 D17 D18 E6+E6 E6+E7 E6+E8 E7+E7 E7+E8 E8+E8
+F4: |W|=1152, ordinary VERIFIED, normalized failures=[]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=0, size=1, chamber size=1152
+H3: |W|=120, ordinary VERIFIED, normalized failures=[]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=0, size=1, chamber size=120
+H4: |W|=14400, ordinary VERIFIED, normalized failures=[]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=0, size=1, chamber size=14400
+E6: |W|=51840, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=18558, chamber size=51840
+E7: |W|=2903040, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=415800, chamber size=2903040
+E8: |W|=696729600, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=34508640, chamber size=696729600
+D4: |W|=192, ordinary VERIFIED, normalized failures=[]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=0, size=1, chamber size=192
+D5: |W|=1920, ordinary VERIFIED, normalized failures=[]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=0, size=1, chamber size=1920
+D6: |W|=23040, ordinary VERIFIED, normalized failures=[]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=0, size=1, chamber size=23040
+D7: |W|=322560, ordinary VERIFIED, normalized failures=[]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=0, size=1, chamber size=322560
+D8: |W|=5160960, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=247456, chamber size=5160960
+D9: |W|=92897280, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=1326240, chamber size=92897280
+D10: |W|=1857945600, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=7031208, chamber size=1857945600
+D11: |W|=40874803200, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=36950760, chamber size=40874803200
+D12: |W|=980995276800, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=192770672, chamber size=980995276800
+D13: |W|=25505877196800, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=999463920, chamber size=25505877196800
+D14: |W|=714164561510400, ordinary VERIFIED, normalized failures=[1]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=2, size=5154540280, chamber size=714164561510400
+D15: |W|=21424936845312000, ordinary VERIFIED, normalized failures=[1, 2]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=3, size=3488642178768, chamber size=21424936845312000
+D16: |W|=685597979049984000, ordinary VERIFIED, normalized failures=[1, 2]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=3, size=25286695498752, chamber size=685597979049984000
+D17: |W|=23310331287699456000, ordinary VERIFIED, normalized failures=[1, 2]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=3, size=182529242395520, chamber size=23310331287699456000
+D18: |W|=839171926357180416000, ordinary VERIFIED, normalized failures=[1, 2]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=3, size=1312909271301120, chamber size=839171926357180416000
+E6+E6: |W|=2687385600, ordinary VERIFIED, normalized failures=[2]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=3, size=47607048, chamber size=2687385600
+E6+E7: |W|=150493593600, ordinary VERIFIED, normalized failures=[2]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=3, size=861817356, chamber size=150493593600
+E6+E8: |W|=36118462464000, ordinary VERIFIED, normalized failures=[1, 2, 3]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=4, size=1175155663680, chamber size=36118462464000
+E7+E7: |W|=8427641241600, ordinary VERIFIED, normalized failures=[2, 3]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=4, size=276583466880, chamber size=8427641241600
+E7+E8: |W|=2022633897984000, ordinary VERIFIED, normalized failures=[2, 3]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=4, size=23249229897600, chamber size=2022633897984000
+E8+E8: |W|=485432135516160000, ordinary VERIFIED, normalized failures=[2, 3]
+  Strong Sperner VERIFIED by the normalized-tail criterion: start=4, size=1821409698101760, chamber size=485432135516160000
+PASS: finite-and-products
+
+=== colored-small ===
+$ python3 -Bu colores.py check 77
+n=6 j=4: last descent 3, first ascent 4
+  p=3: VERIFIED
+  p=4: VERIFIED
+n=10 j=7: last descent 15, first ascent 16
+  p=15: VERIFIED
+  p=16: VERIFIED
+n=13 j=9: last descent 2, first ascent 3
+  p=3: VERIFIED
+n=17 j=12: last descent 6, first ascent 7
+  p=6: VERIFIED
+  p=7: VERIFIED
+n=20 j=14: last descent 2, first ascent 3
+  p=3: VERIFIED
+n=24 j=17: last descent 3, first ascent 4
+  p=3: VERIFIED
+  p=4: VERIFIED
+n=28 j=20: last descent 34, first ascent 35
+  p=34: VERIFIED
+  p=35: VERIFIED
+n=31 j=22: last descent 2, first ascent 3
+  p=3: VERIFIED
+n=35 j=25: last descent 7, first ascent 8
+  p=7: VERIFIED
+  p=8: VERIFIED
+n=38 j=27: last descent 2, first ascent 3
+  p=3: VERIFIED
+n=42 j=30: last descent 4, first ascent 5
+  p=4: VERIFIED
+  p=5: VERIFIED
+n=49 j=35: last descent 3, first ascent 4
+  p=3: VERIFIED
+  p=4: VERIFIED
+n=53 j=38: last descent 10, first ascent 11
+  p=10: VERIFIED
+  p=11: VERIFIED
+n=56 j=40: last descent 2, first ascent 3
+  p=3: VERIFIED
+n=60 j=43: last descent 5, first ascent 6
+  p=5: VERIFIED
+  p=6: VERIFIED
+n=67 j=48: last descent 3, first ascent 4
+  p=3: VERIFIED
+  p=4: VERIFIED
+n=71 j=51: last descent 16, first ascent 17
+  p=16: VERIFIED
+  p=17: VERIFIED
+n=74 j=53: last descent 2, first ascent 3
+  p=3: VERIFIED
+30 endpoints verified; 0 pending: []
+PASS: colored-small
+
+=== colored-middle ===
+$ python3 -Bu cruces_poisson_colores.py 78 419 --require-complete --precise
+78 56 6: normalized (0.98754019)
+78 56 7: normalized (0.98700986)
+81 58 3: histogram
+85 61 3: normalized (0.94824334)
+85 61 4: normalized (0.94300435)
+89 64 32: normalized (0.88929056)
+89 64 33: normalized (0.89001094)
+92 66 3: normalized (0.90843589)
+96 69 7: normalized (0.84118019)
+96 69 8: normalized (0.83979145)
+99 71 3: histogram
+103 74 4: normalized (0.81549646)
+103 74 5: normalized (0.81659996)
+110 79 3: normalized (0.79355088)
+110 79 4: Hall (0.99704570)
+114 82 10: normalized (0.74132508)
+114 82 11: normalized (0.74001240)
+117 84 3: normalized (0.77305747)
+121 87 5: normalized (0.73172183)
+121 87 6: Hall (0.99286197)
+128 92 3: normalized (0.71458631)
+128 92 4: normalized (0.98469698)
+132 95 15: normalized (0.93460020)
+132 95 16: normalized (0.94382645)
+135 97 3: Hall (0.96157156)
+139 100 6: normalized (0.93904641)
+139 100 7: normalized (0.94683961)
+142 102 3: Hall (0.85107712)
+146 105 3: normalized (0.96045750)
+146 105 4: normalized (0.90749997)
+150 108 29: normalized (0.88830050)
+150 108 30: normalized (0.88900674)
+153 110 3: normalized (0.94559732)
+157 113 7: normalized (0.88029463)
+157 113 8: normalized (0.83389524)
+160 115 3: normalized (0.93194660)
+164 118 4: normalized (0.84808978)
+164 118 5: normalized (0.85628221)
+168 121 339: normalized (0.85565764)
+168 121 340: normalized (0.85566533)
+171 123 3: normalized (0.88477197)
+171 123 4: normalized (0.83888285)
+175 126 9: normalized (0.78907984)
+175 126 10: normalized (0.79232455)
+178 128 3: normalized (0.87488071)
+182 131 4: normalized (0.80087137)
+182 131 5: normalized (0.80825354)
+189 136 3: normalized (0.83613406)
+189 136 4: normalized (0.79418830)
+193 139 14: normalized (0.76126165)
+193 139 15: normalized (0.76285082)
+196 141 3: normalized (0.82884404)
+200 144 5: normalized (0.76909039)
+200 144 6: normalized (0.77488721)
+203 146 3: normalized (0.82201108)
+207 149 3: normalized (0.79616166)
+207 149 4: normalized (0.75762675)
+211 152 25: normalized (0.74405149)
+211 152 26: normalized (0.74467217)
+214 154 3: normalized (0.79073445)
+218 157 7: normalized (0.74709624)
+218 157 8: normalized (0.70994248)
+221 159 3: normalized (0.78568602)
+225 162 4: normalized (0.72708990)
+225 162 5: normalized (0.73313703)
+229 165 140: normalized (0.73251445)
+229 165 141: normalized (0.73255340)
+232 167 3: normalized (0.75884793)
+236 170 9: normalized (0.68678009)
+236 170 10: normalized (0.68930694)
+239 172 3: normalized (0.75504665)
+243 175 4: normalized (0.70114961)
+243 175 5: normalized (0.70675953)
+250 180 3: normalized (0.73160847)
+250 180 4: normalized (0.69883711)
+254 183 13: normalized (0.67219131)
+254 183 14: normalized (0.67357759)
+257 185 3: normalized (0.72878722)
+261 188 5: normalized (0.68416935)
+261 188 6: normalized (0.68877015)
+268 193 3: normalized (0.70827141)
+268 193 4: normalized (0.67740358)
+272 196 23: normalized (0.66582851)
+272 196 24: normalized (0.66645009)
+275 198 3: normalized (0.70626795)
+279 201 7: normalized (0.67315137)
+279 201 8: normalized (0.64107397)
+282 203 3: normalized (0.70435091)
+286 206 4: normalized (0.65877635)
+286 206 5: normalized (0.66357806)
+290 209 87: normalized (0.66064616)
+290 209 88: normalized (0.66073683)
+293 211 3: normalized (0.68654374)
+297 214 9: normalized (0.62721200)
+297 214 10: normalized (0.62940982)
+300 216 3: normalized (0.68516375)
+304 219 4: normalized (0.64243932)
+304 219 5: normalized (0.64691902)
+311 224 3: normalized (0.66918885)
+311 224 4: normalized (0.64187416)
+315 227 12: normalized (0.61802139)
+315 227 13: normalized (0.61932711)
+318 229 3: normalized (0.66827993)
+322 232 5: normalized (0.63221008)
+322 232 6: normalized (0.63606439)
+329 237 3: normalized (0.65378099)
+329 237 4: normalized (0.62772857)
+333 240 21: normalized (0.61684648)
+333 240 22: normalized (0.61743927)
+336 242 3: normalized (0.65321311)
+340 245 6: normalized (0.62278002)
+340 245 7: normalized (0.62636340)
+343 247 3: normalized (0.65266342)
+347 250 4: normalized (0.61505607)
+347 250 5: normalized (0.61905449)
+351 253 63: normalized (0.61467788)
+351 253 64: normalized (0.61478743)
+354 255 3: normalized (0.63970635)
+358 258 8: normalized (0.58619778)
+358 258 9: normalized (0.58839747)
+361 260 3: normalized (0.63945548)
+365 263 4: normalized (0.60370432)
+365 263 5: normalized (0.60746894)
+372 268 3: normalized (0.62757105)
+372 268 4: normalized (0.60392376)
+376 271 12: normalized (0.58277682)
+376 271 13: normalized (0.58399197)
+379 273 3: normalized (0.62753587)
+383 276 5: normalized (0.59700850)
+383 276 6: normalized (0.60035585)
+390 281 3: normalized (0.61655669)
+390 281 4: normalized (0.59381262)
+394 284 19: normalized (0.58285926)
+394 284 20: normalized (0.58343629)
+397 286 3: normalized (0.61669942)
+401 289 6: normalized (0.59075940)
+401 289 7: normalized (0.59393626)
+404 291 3: normalized (0.61683987)
+408 294 4: normalized (0.58459528)
+408 294 5: normalized (0.58801041)
+412 297 49: normalized (0.58228281)
+412 297 50: normalized (0.58241336)
+415 299 3: normalized (0.60684777)
+419 302 8: normalized (0.55898574)
+419 302 9: normalized (0.56098831)
+{'normalized': 139, 'Hall': 4, 'histogram': 2, 'pending': 0}
+PASS: colored-middle
+
+=== colored-tail ===
+$ python3 -Bu cola_colores.py
+Colored right boundary verified for 0 <= 1/p <= 1/2
+Right increments of Xi and D verified
+Colored first fusion moment varies in [-0.510414, 0.861543]
+[Part 3] Local bounds certified in 0.48s:
+  wtilde_min >= 0.53868795 (==> w > 0 everywhere!)
+  partial_i E in [-1.0152317, -0.9719856] ==> Lip(E) <= 0.0432461
+  Delta_i D   in [-0.0101998, 0.4656233] ==> Lip(D) <= 0.4758231
+[Part 4] Potentials certified in 0.06s (S=12):
+  E_drift <= 0.0036100, E_osc_exact <= 0.0163905
+  D_min(c) >= 0.2095782*j - 0.1720*(n-mu*j) - 0.2679218
+  D_max(b) <= 0.2760325*j + 0.0680183
+Colored window verified for j >= 300 and n >= 420, uniformly in p >= 2
+PASS: colored-tail
+
+=== adjusted-A ===
+$ python3 -Bu banda_ordinaria.py
+[Part 3] Local bounds certified in 0.54s:
+  wtilde_min >= 0.53868795 (==> w > 0 everywhere!)
+  partial_i E in [-1.0152317, -0.9719856] ==> Lip(E) <= 0.0432461
+  Delta_i D   in [-0.0101998, 0.4656233] ==> Lip(D) <= 0.4758231
+[Part 4] Potentials certified in 0.04s (S=12):
+  E_drift <= 0.0036100, E_osc_exact <= 0.0163905
+  D_min(c) >= 0.2095782*j - 0.1720*(n-mu*j) - 0.2679218
+  D_max(b) <= 0.2760325*j + 0.0680183
+[Part 5] Exact T bounds certified in 8.61s (S_TAIL=60, S_CTX_U=25, S_CTX_W=8):
+  T_block_min >= -0.000000000004, |T(c)| <= T_slope * k with T_slope <= 0.2560168
+  R_1L*(x==1) in [-0.152524, 0.296463]
+  R_1L*(x==2) in [-0.001387, 0.437769]
+  R_1L*(x>=3) in [-0.023100, 0.227942]
+  R_2L*       in [-0.015609, 0.069148]
+  R_0* C1(1,1)   in [-0.256017, -0.153131]
+  R_0* C2a(1,2)  in [-0.204094, -0.011465]
+  R_0* C2b(1,>=3)in [-0.213994, 0.370151]
+  R_0* C3(2,2)   in [-0.100660, 0.233888]
+  R_0* C3(2,>=3) in [-0.030447, 0.843767]
+  R_0* C3(>=3)   in [-0.299553, 0.841284]
+Type A normalized band: j >= 2164, 5/4 <= n/j <= 10/7, scaled Poisson margin > .013
+Type A preconditioned band: j >= 5560, 5/4 <= n/j <= 200/139, scaled Poisson margin > .007
+$ python3 -Bu banda_ascendente.py
+Type A band 719/500 <= n/j <= 29/20: scaled margin > .003
+Type A band 29/20 <= n/j <= 73/50: scaled margin > .003
+Type A band 73/50 <= n/j <= 147/100: scaled margin > .003
+Type A band 147/100 <= n/j <= 59/40: scaled margin > .003
+Type A band 59/40 <= n/j <= 591/400: scaled margin > .003
+Type A band 591/400 <= n/j <= 37/25: scaled margin > .003
+Type A band 37/25 <= n/j <= 2963/2000: scaled margin > .003
+Type A band 2963/2000 <= n/j <= 149/100: scaled margin > .003
+Type A band 149/100 <= n/j <= 3/2: scaled margin > .003
+Type A band 3/2 <= n/j <= 151/100: scaled margin > .003
+Type A band 151/100 <= n/j <= 38/25: scaled margin > .003
+Type A band 38/25 <= n/j <= 1523/1000: scaled margin > .003
+Type A rank comparison verified for every n >= 104000
+PASS: adjusted-A
+
+=== adjusted-B ===
+$ python3 -Bu banda_ajustada_b.py
+Type B band 1221/1000 <= n/j <= 249/200: scaled margin > .005
+Type B band 249/200 <= n/j <= 253/200: scaled margin > .005
+Type B band 253/200 <= n/j <= 257/200: scaled margin > .005
+Type B band 257/200 <= n/j <= 131/100: scaled margin > .005
+Type B band 131/100 <= n/j <= 267/200: scaled margin > .005
+Type B band 267/200 <= n/j <= 34/25: scaled margin > .005
+Type B band 34/25 <= n/j <= 13863/10000: scaled margin > .005
+Type B band 13863/10000 <= n/j <= 141/100: scaled margin > .005
+Type B band 141/100 <= n/j <= 287/200: scaled margin > .005
+Type B band 287/200 <= n/j <= 289/200: scaled margin > .005
+Type B band 289/200 <= n/j <= 29/20: scaled margin > .005
+Type B band 29/20 <= n/j <= 73/50: scaled margin > .005
+Type B band 73/50 <= n/j <= 183/125: scaled margin > .005
+Type B band 183/125 <= n/j <= 367/250: scaled margin > .005
+Type B band 367/250 <= n/j <= 591/400: scaled margin > .005
+Type B band 591/400 <= n/j <= 297/200: scaled margin > .005
+Type B band 297/200 <= n/j <= 299/200: scaled margin > .005
+Type B band 299/200 <= n/j <= 188/125: scaled margin > .005
+Type B band 188/125 <= n/j <= 757/500: scaled margin > .005
+Type B band 757/500 <= n/j <= 379/250: scaled margin > .005
+Type B band 379/250 <= n/j <= 75873/50000: scaled margin > .005
+Type B rank comparison verified for every n >= 30000
+Type B rank comparison verified for every n >= 104000
+PASS: adjusted-B
+
+=== adjusted-D ===
+$ python3 -Bu banda_ajustada_d.py
+Type D band 241/200 <= n/j <= 49/40: scaled margin > .002
+Type D band 49/40 <= n/j <= 249/200: scaled margin > .002
+Type D band 249/200 <= n/j <= 127/100: scaled margin > .002
+Type D band 127/100 <= n/j <= 259/200: scaled margin > .002
+Type D band 259/200 <= n/j <= 33/25: scaled margin > .002
+Type D band 33/25 <= n/j <= 269/200: scaled margin > .002
+Type D band 269/200 <= n/j <= 34/25: scaled margin > .002
+Type D band 34/25 <= n/j <= 273/200: scaled margin > .002
+Type D band 273/200 <= n/j <= 137/100: scaled margin > .002
+Type D band 137/100 <= n/j <= 11/8: scaled margin > .002
+Type D band 11/8 <= n/j <= 69/50: scaled margin > .002
+Type D band 69/50 <= n/j <= 277/200: scaled margin > .002
+Type D band 277/200 <= n/j <= 139/100: scaled margin > .002
+Type D band 139/100 <= n/j <= 174/125: scaled margin > .002
+Type D band 174/125 <= n/j <= 697/500: scaled margin > .002
+Type D band 697/500 <= n/j <= 279/200: scaled margin > .002
+Type D band 279/200 <= n/j <= 1397/1000: scaled margin > .002
+Type D band 1397/1000 <= n/j <= 2797/2000: scaled margin > .002
+Type D band 2797/2000 <= n/j <= 1399/1000: scaled margin > .002
+Type D band 1399/1000 <= n/j <= 1407/1000: scaled margin > .002
+Type D band 1407/1000 <= n/j <= 1413/1000: scaled margin > .002
+Type D band 1413/1000 <= n/j <= 1419/1000: scaled margin > .002
+Type D band 1419/1000 <= n/j <= 7123/5000: scaled margin > .002
+Type D rank comparison and k-Sperner through floor((9/250)*n) verified
+PASS: adjusted-D
+Type B finite residual inventory: 75 pairs through n=259, zero pending
+Type B: 120 normalized window checks for 260 <= n <= 386
+Type D finite residual inventory: zero pending through n=665
+Color endpoints: 30 for n <= 77, 145 for 78 <= n <= 419, zero pending
+Type A adjusted band: 12 cells
+Type B adjusted band: 21 cells
+Type D adjusted band: 23 cells
+ALL EXACT CHECKS PASSED at 2026-12-03T03:25:57+00:00

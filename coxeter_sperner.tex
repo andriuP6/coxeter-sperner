@@ -1,0 +1,640 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hall matchings and the Sperner property in finite Coxeter complexes},
+            pdfauthor={Andres Aguilera}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\wt}{\widetilde w}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\file}[1]{\texttt{#1}}
+\title{Hall matchings and the Sperner property in finite Coxeter complexes}
+\author{Andres Aguilera}
+\address{Independent Researcher}
+\urladdr{https://orcid.org/0009-0006-3160-0684}
+\date{}
+\subjclass[2020]{06A07, 05E16, 20F55}
+\keywords{Coxeter complex, Sperner property, Hall matching, permutohedron, Milnor fiber complex}
+\begin{document}
+\begin{abstract}
+We prove that between consecutive ranks of every finite irreducible Coxeter complex, the smaller rank can be matched into the larger one. Consequently the face poset is Sperner. We also prove these conclusions for the ordered colored partition complex of $G(p,1,n)$ for every $n\ge1$ and integer $p\ge2$. The proofs use local edge weights and a Poisson correction on an exchange chain. The correction yields normalized matching in a fixed-width window for sufficiently large rank, and exact finite certificates cover the remaining pairs. We give additional strong Sperner results for exceptional and small classical complexes and for six products of exceptional complexes, together with normalized matching bands in the three classical families.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a finite ranked poset, the Sperner property asserts that no antichain is larger than a largest rank. A sufficient condition is unimodality together with a matching saturating the smaller rank in every consecutive pair. Normalized matching is stronger. It requires a probability measure on the edges of the consecutive-rank graph whose two marginals are uniform. We count the empty face as rank zero and take the rank of a face in a Coxeter complex to be its number of vertices. The face lattice of a real permutohedron is obtained by reversing this order and adding an extremal element. These operations preserve the conclusions below.
+
+Rossi \cite{Rossi} studied the ordinary permutohedron, the type $A$ case. He proved the adjacent-rank condition outside a window of width about $n/234$ and checked pairs inside it for small $n$. The all-order type $A$ theorem was established in \cite{Aguilera}. The present paper combines that theorem with treatments of the two remaining infinite families and exact calculations in the exceptional types. In the colored setting we use chains of partial choices from $n$ sets of $p$ colors, the standard realization of the Milnor fiber complex of $G(p,1,n)$ \cite{Miller}. For $p=2$ this is the type $B$ complex.
+
+\begin{theorem}\label{thm:main}
+In the face poset of every finite irreducible Coxeter complex, each consecutive pair of ranks admits a matching saturating the smaller rank. In particular, the face poset is Sperner.
+\end{theorem}
+
+\begin{theorem}\label{thm:colored}
+For each $n\ge1$ and integer $p\ge2$, the face poset of the ordered colored partition complex of $G(p,1,n)$ has a matching saturating the smaller rank in every consecutive pair and is Sperner.
+\end{theorem}
+
+The main steps are a reduction to a fixed-width window, a construction of a positive flow with one exact marginal, and a correction of the other marginal. For the colored family the finite problem still has an unbounded parameter $p$. A sign-change argument reduces it to at most two integers per pair. All numerical acceptance tests use rational bounds or integer flow capacities. The package accompanying the article includes the exact inputs, a clean replay, and a map from proof obligations to verification stages.
+
+\section{Orbit flows and the exchange correction}\label{sec:flow}
+Write $P_j$ for rank $j$ and $N_j=|P_j|$. A $k$-family is a set meeting every chain in at most $k$ elements. If $N_j$ is unimodal and Hall matchings exist at all consecutive pairs, orient them toward a rank of maximum cardinality. Their union is a partition into chains, each meeting that rank. This proves Sperner, including when several ranks maximize $N_j$.
+
+In a Coxeter complex, the orbit of a face with retained set $S\setminus U$ has size $F(U)=|W|/|W_U|$, where $W_U$ is the standard parabolic on the omitted set $U$. In the colored model a vertex is a nonempty subset of $[n]\times[p]$ containing at most one pair with each first coordinate. A face is a chain of such subsets, including the empty chain. The successive differences are the colored blocks, and unused labels form the zero block. On the orbit level the retained sets are cut positions in $[n]$. A word $(s_1,\ldots,s_j;z)$ with $s_i\ge1$, $z\ge0$ and $z+\sum s_i=n$ has mass
+\begin{equation}\label{eq:mass}
+ F_p(s_1,\ldots,s_j;z)=\frac{p^{n-z}n!}{z!\prod_i s_i!}.
+\end{equation}
+Its ordinary cut positions are the partial sums of the $s_i$. The last cut is retained even when $z=0$. A cover splits an ordinary block into two, or extracts a colored final block from the zero block. An ordinary split has multiplicity $\binom{x+y}{x}$, and an extraction of $x$ from a zero block of size $z$ has multiplicity $p^x\binom zx$.
+
+For each adjacent pair of orbits the labeled bipartite graph is biregular. An orbit flow can be lifted by spreading the assigned mass uniformly over that graph, and a labeled flow can be pushed down by summing its masses. Ordinary Hall is therefore an integral network feasibility test with orbit capacities $F$ and demand the smaller total mass. Normalized matching is the same test with capacities $N_{j+1}F$ in rank $j$ and $N_jF$ in rank $j+1$, and demand $N_jN_{j+1}$.
+
+A labeled edge weight $w(c,b)$ on a cover $c\prec b$ contributes $w(c,b)$ to the downward load $D(b)$ and $\wt(c,b)=F(b)w(c,b)/F(c)$ to the upward load $I(c)$. We use $D$ and $I$ at any rank where those sums are defined. A nonnegative assignment with unit load on one side and at most unit load on the other proves Hall in that direction. In particular $I(c)\ge D(b)$ on every cover proves ascending Hall after division by $I(c)$.
+
+\begin{lemma}[Poisson correction]\label{lem:poisson}
+Give every column exactly its mass by a nonnegative assignment $\varphi(c,b)$ in the convention $\sum_{c\prec b}F(c)\varphi(c,b)=F(b)$. Let $L(c)=\sum_b\varphi(c,b)$ and let $\varphi\ge m$ on all covers. Suppose the exchange chain below, on the coarse omitted sets of cardinality $k$, contracts a path metric by $1-\theta/k$, with $\theta>0$ and with the distance between two parents of a common face at most one. If $\Lip(L)\le\theta m$, the pair admits normalized matching.
+\end{lemma}
+
+\begin{proof}
+Delete one omitted cut uniformly and write $V$ for the remaining set. Insert $y\notin V$ with probability proportional to $\omega(V,y)=F(V\cup\{y\})/F(V)$. Conditional on $V$ this is the stationary conditional law, so the resulting kernel $P$ is reversible for $\pi(c)=F(c)/N_j$. Let $R=N_{j+1}/N_j$. The column condition gives $\pi L=R$. Thus $h=\sum_{t\ge0}P^t(L-R)$ converges on the finite state space and $\Lip(h)\le k\Lip(L)/\theta$. On the edge to the fine state $V$ subtract
+\[
+ \frac1k\left(h(c)-\sum_{y\notin V}\frac{\omega(V,y)}{Z(V)}h(V\cup\{y\})\right),
+ \qquad Z(V)=\sum_{y\notin V}\omega(V,y).
+\]
+The sum subtracted in a row is $(1-P)h=L-R$. The weighted sum in each column is zero by the conditional law. The magnitude on an edge is at most $\Lip(h)/k\le m$. The resulting assignment has nonnegative entries and both required marginals.
+\end{proof}
+
+For ordinary Hall one can use only a fraction of this correction. If $R>1$ and $L\ge1-v$ with $v\ge0$, or if $R<1$ and $L\le1+v$, use the factor $v/(v+|R-1|)$. The corrected row load lies on the required side of one. In the ascending case divide by the row load to obtain unit rows. An exact tie uses the full correction.
+
+We use two initial assignments. The first is $\varphi_0(c,b)=\wt(c,b)/D(b)$. Write $E=I-D$ and $\delta=D(b)-D(c)$. Its load is $1+E/D-T/D^2+Q$, where $T=\sum_b\wt(c,b)\delta$ and $Q=\sum_b\wt(c,b)\delta^2/[D(c)^2D(b)]$. The second first rescales by the coarse load and then normalizes the column:
+\begin{equation}\label{eq:pre}
+ D_1(b)=\sum_{c\prec b}\frac{w(c,b)}{D(c)},\qquad
+ \varphi_1(c,b)=\frac{\wt(c,b)}{D(c)D_1(b)}.
+\end{equation}
+Both have the exact fine marginal. Put $D_1=1+U$, and define a moment on merges by $S(b)=\sum_{c\prec b}w(c,b)\delta$. Expanding the reciprocal gives
+\begin{equation}\label{eq:U}
+ U(b)=\frac{S(b)}{D(b)^2}+\sum_{c\prec b}\frac{w(c,b)\delta^2}{D(b)^2D(c)}.
+\end{equation}
+In particular the remainder in this formula is nonnegative. Put $R_0=I/D$. Then $L_1(c)$ is $R_0(c)$ times the expectation of $1/D_1(b)$ under the insertion law proportional to $\wt(c,b)$. This expresses the higher-order correction using a moment of merges. If $D\in[d,f]$ and $|\delta|\le m_0<d$, then $|U|\le m_0/d$ and $\varphi_1\ge b_{\min}/[f(1+m_0/d)]$ whenever the aggregate weights are at least $b_{\min}$. We will also use the expansion about $D-\beta$, with numerator $S-\beta^2$ in the linear term and $(\delta-\beta)^2$ in the nonnegative remainder. It follows by expanding $1/D(c)$ at $D(b)-\beta$ and using $\sum_c w(c,b)=D(b)$.
+
+\paragraph{Contraction.}
+For two omitted sets differing by one exchange, couple deletion of their exclusive cuts, which coalesces the two chains with probability $1/k$. After a common deletion write $V=W\cup\{a\}$ and $V'=W\cup\{b\}$, with $Z(V)\le Z(V')$. Couple the common insertion mass at each identical site. Monotonicity of the weights under omission implies that the remaining mass from $V'$ at common site $y$ is at most $(\omega(W,y)-\omega(V,y))/Z(V)$. With unit exchange costs the resulting extra distance is at most that total mass. Further coupling it with insertion of $b$ from $V$ preserves distance one. Thus if $P_a$ is the sum of the losses on common cuts, a bound for the extra distance is $(P_a-\omega(V,b))_+/Z(V)$, where $x_+=\max(x,0)$. If this is at most $h$ uniformly, use $\theta=1-(k-1)h$. For real Coxeter groups monotonicity follows from $W_{U\cup\{i\}}\cap W_{U'}=W_U$ for $U\subseteq U'$ and $i\notin U'$. For colored blocks it follows directly from the reciprocal binomial weights below.
+
+\paragraph{Exact interval bounds.}
+We describe the recurring finite calculation here. A term in $D$ reads a bounded number of consecutive sizes. For a cover, cancel identical symbolic terms before evaluating either sum. For an exchange, compare the two covers of the common fine face, keeping its shared sizes fixed. Use singleton classes for small sizes and a tail class for all larger sizes. When a sum contains a tail size, keep its lower endpoint and mark it as unbounded. The reciprocal binomial and reciprocal size factors are bounded at this endpoint and by zero on the other side. Products and sums use outward rounding. For a local expression over several overlapping windows, eliminate each size by retaining the extremum conditional on all shared sizes. Inductively each retained value bounds every completion of the partial assignment. This procedure applies also to the quadratic terms of $S$, after cancellation. For a sum along the whole word we use a finite graph on consecutive size classes, bounding each transition by a rate plus a difference of potentials. Adding a multiple of the excess size before bounding a transition and summing yields the load bounds in terms of the available excess budget. The programs verify the potential inequality on every transition, not just on the cycles used to obtain the potential. All terminating decimals in bounds are rational.
+
+\section{Fixed-width windows}\label{sec:outside}
+Put $\lambda=\log 2$, $\mu=2\lambda$, and $t=n-\mu j$. For the ordinary permutohedron $n$ denotes the number of labels and $j$ denotes the number of blocks. Its Coxeter type is $A_{n-1}$, so Coxeter rank $j-1$ corresponds to $j$ blocks. Write
+\[
+ T(s,j)=j!\left\{\begin{matrix}s\\j\end{matrix}\right\}
+\]
+for the ordinary rank sizes. Appendix~\ref{app:ordinary} records the ordinary Hall input of \cite{Aguilera}. The complete ordinary proof and its checks accompany the article. In particular $T(n,j+1)\le T(n,j)$ when $t\le-.387$. The elementary recurrence $T(s+1,j)=j(T(s,j)+T(s,j-1))$ and log-concavity in $j$ imply
+\[
+ \frac{T(s+1,j+1)/T(s+1,j)}{T(s,j+1)/T(s,j)}
+ =\frac{j+1}{j}\frac{1+T(s,j)/T(s,j+1)}{1+T(s,j-1)/T(s,j)}\ge1
+\]
+whenever both ratios are positive. At $s=j$ the ratio is zero. Consequently, if $T(n,j+1)\le T(n,j)$ then the fine rank can be matched downwards separately in each colored support, using ordinary Hall on its underlying labels.
+
+\subsection{The ordinary recurrence and ascending flows}
+Set $A=\lambda/(1-\lambda)$, $M=A-1$ and fix a shift $a$. The ordinary recurrence uses
+\[
+ \begin{split}
+ u_s&=a^{s-1}(s-a\lambda),\qquad
+ \beta_s=\int_0^1(z-a)^s\lambda e^{\lambda(1-z)}\,dz,\\
+ G_s(v)&=A(1-a)^s-\beta_s(A+v).
+ \end{split}
+\]
+Run the states $f_i=G_{s_i}(f_{i-1})$ from $f_0=0$ and weight the merge of consecutive $x,y$ with preceding state $v$ by $u_yG_x(v)$. The ordinary balance on $j$ blocks of total size $m$ is
+\begin{equation}\label{eq:ordinary-outside}
+ I_A-D_A=A(m-\mu j)+\lambda f_j.
+\end{equation}
+Indeed each block of size $s$ contributes $A(s-\mu)+\lambda(G_s(v)-v)$ to the difference. Comparing coefficients in the generating functions $\lambda+(z-\lambda)e^{az}$ for $u_s$ and $\lambda e^{-az}(e^z-2)/(z-\lambda)$ for the moments proves the block identity. The individual block differences telescope. The states stay in $[0,M]$ at the two shifts used below. The shift $a=.4$ gives an ordinary split increment at most $1.41$, or $.95$ for a final split $(x,1)$, where only the two merge terms at the split change. For an append of a block of size $x$ the increment is $u_x f_j$.
+
+In type $B$, use the ordinary weights on the signed support and give an extraction from a zero block of size $z$ labeled weight $A/(2^x\binom zx)$. The sum of the added upward weights is $Az$, so the coarse-to-fine margin is
+\[
+ At+\lambda f_j-(D_A(b)-D_A(c))-A/(2^y\binom{y+z'}y),
+\]
+where $(y,z')$ are the last positive and zero sizes of $b$. It is positive at $t=.93$. The last fraction is at most $A/4$ except at $(1,0)$. In the exception use the final-split bound or, if the split leaves the terminal singleton intact, $\lambda f_j\ge\lambda G_1(M)>.8$. For an extraction use $u_x\le u_1$, $f_j\le M$ and the fraction at most $A/2$. This gives the fixed window $-.387<t<.93$ used in the small exact flows.
+
+For the remaining finite type $B$ calculations a sharper ascending bound is useful. Take $a=.4158$. Weight an extraction by $A a_{z,x}/(2^x\binom zx)$ and give a final ordinary split with right piece one the extra labeled weight $Ah_z$. For $z\ge5$ set $a_{z,x}=1$, $h_z=0$. The other entries, in units of $10^{-6}$, are
+\[
+\begin{array}{c|r|rrrr}
+ z&h_z&a_{z,1}&a_{z,2}&a_{z,3}&a_{z,4}\\\hline
+ 0&0\\
+ 1&16394&837701\\
+ 2&42682&960633&763583\\
+ 3&75444&602310&736623&1344283\\
+ 4&48207&212972&11422&1757399&1747563.
+\end{array}
+\]
+Here the entries in the display are the scaled values. Put $K(z)=\sum_x a_{z,x}-z$ and
+\[
+ H(z,s;z',y)=A\left(t+K(z)+s h_z\ind_{s\ge2}
+          -h_{z'}\ind_{y=1}-\frac{a_{z'+y,y}}{2^y\binom{z'+y}{y}}\right).
+\]
+With $V(x,y;v)=(u_x-u_{x+y})v+u_yG_x(v)$ the three lower margins, for a split away from the last block, a split of the last block, and an extraction, are
+\[
+\begin{array}{ll}
+ H(z,s;z,s)+\lambda G_s(M)-1.401423, &\text{ordinary, nonterminal},\\
+ H(z,x+y;z,y)+\lambda G_{x+y}(v)-V(x,y;v),&\text{ordinary, terminal},\\
+ H(z,1;z-x,x)-(u_x-\lambda)_+M,&\text{extraction}.
+\end{array}
+\]
+The recurrence for the change along a fixed suffix is $J(zw)=u_z-\beta_zJ(w)$. The interval $[-10^{-8},.71178941]$ is invariant. It is checked at $s\le35$ and follows for larger sizes from the geometric bound $0<\beta_s<(1-a)^s/4$. Thus the nonterminal increment is at most $1.401423$ by evaluating the affine expression $V+.71178941(G_y\circ G_x-G_{x+y})$ at $0,M$ for $x,y\le4$. When $x\ge5$ or $y\ge5$ one uses, respectively, $(u_5+.71178941)M+u_1 A(1-a)^5$ or $(u_1+u_5)M+.71178941 A(1-a)^5$. The remaining inequalities are checked at $t=.6634$ and $v=0,M$ in \file{ventana\_critica\_b.py}. The check uses ordinary sizes through 12 and zero sizes through five for ordinary splits. Above these cutoffs use monotonicity of the final fraction, $G_s(v)\ge A(1-a)^{s+1}$, and the respective bounds $u_{13}M+u_1 A(1-a)^{13}$ and $(u_1+u_{13})M$ for the two tails of $V$. For extraction from $z\ge6$ the bonuses vanish and the final fraction divided by $A$ is at most $1/4$. Positivity of the margins proves ascending Hall for $t\ge.6634$.
+
+The same ascending bound holds for every $p\ge2$. The ascending flow at $p=2$ is multiplied, on an edge, by $(p/2)^{s_c}$, where $s_c$ is the coarse support size. This gives the correct coarse mass and multiplies each contribution to a fine capacity by a factor at most $(p/2)^{s_b}$. This argument uses only the orbit flows and the monotonicity $s_c\le s_b$.
+
+\subsection{The type D fork}
+The two tip cuts give three classes of faces. In $T_0$ neither tip is retained, and a zero block has size $z\ge2$. In $T_1$ one tip is retained, and the last ordinary size is at least two. There are two choices of tip. In $T_2$ both tips are retained, and one distinguished singleton follows the ordinary word. The first two classes have $j$ ordinary blocks, and the third has $j-1$. These descriptions follow by reading the connected components of the omitted subdiagram from the path end toward the fork. With $A(w)=e^w-1$, the three contributions to $N_j/(2^n n!)$ are the coefficients of $w^n$ in
+\[
+ (e^{w/2}-1-w/2)A(w)^j,
+ \qquad (A(w)-w)A(w)^{j-1},
+ \qquad (w/2)A(w)^{j-1}.
+\]
+For $j\ge1$ this gives $[w^n](e^{w/2}A(w)^j-(w/2)e^w A(w)^{j-1})$. When $j=1$ the spurious linear term from $T_2$ does not contribute for $n\ge4$. In particular
+\begin{equation}\label{eq:dranks}
+ N^D_j=N^B_j-\frac{n2^{n-1}}j T(n,j).
+\end{equation}
+The subtracted coefficient is obtained by differentiating $A(w)^j$.
+
+When $T(n,j+1)\le T(n,j)$, use supportwise descent in $T_0$. For $T_1\cup T_2$ use an ordinary descending flow on compositions of $n$, treating a distinguished singleton as the last part. Each orbit in either class has mass $2^{n-1}$ times its ordinary mass, with a second copy for a last size at least two. Multiply each fine column of the ordinary flow by $2^n$ for last size at least two and by $2^{n-1}$ otherwise. Split the weights uniformly over the two available parent branches. A parent with last size one can receive only singleton-terminal columns, and a parent of the other form has capacity $2^n$ times the ordinary mass across its two copies. This gives descent.
+
+For ascent use the recurrence of \eqref{eq:ordinary-outside} at shift $.4$, including the distinguished singleton in $T_2$. Give a size-$x$ extraction from $T_0$ weight $A/(2^x\binom zx)$ if $x\le z-2$, and give each of the two branches weight $A/2^{z-1}$. These weights add $Az$ to the upward load. The incoming excess above the ordinary load in $T_0$ is at most $A/6$, in $T_1$ it is $A/2^{y-1}$ for last size $y$, and in $T_2$ it is the second copy of the final merge. This gives ascent at $t\ge.965$ by the split and append bounds. A refined check uses the following three changes to the weights: multiply each branch weight for $z=2$ by $1-.159319$; add $A(.026888)$ per final ordinary split with right piece one in $T_0$ when $z=2$; add $Ah_s$ to a terminal split from $T_1$ to $T_2$, with $h_2=.056906$, $h_3=.014868$ and all other $h_s=0$.
+
+The extra coarse loads in units of $A$ are $-2(.159319)+s(.026888)\ind_{s\ge2}$ in the first case and $s h_s$ in the second. On a fine face the incoming excess, again in units of $A$, is
+\[
+\begin{array}{c|l}
+ T_0&2^{-y}/\binom{y+z}{y}+.026888\ind_{y=1,z=2}\\
+ T_1&(1-.159319\ind_{y=2})2^{1-y}\\
+ T_2&u_1 f/A+2h_{y+1},
+\end{array}
+\]
+where $f$ is the state before the distinguished singleton. For a terminal split the ordinary increment is $V$, or $V+u_1G_x(v)$ on passing from $T_1$ to $T_2$. Inside $T_2$, the ordinary increment and the second branch together contribute $V+u_1(2G_y(G_x(v))-G_{x+y}(v))$. The other terms use the bound $1.41$ for nonterminal splits and $u_x f$ for appends. For $x$ or $y$ at least 13 use the preceding bounds on $V$ with $1-a=3/5$ and $0\le G_s(v)\le A(3/5)^s$. The exact check in \file{ascenso\_d.py} evaluates these affine inequalities at $v=0,M$ and checks ascent for $t\ge.771$. Thus the finite inventory for $D$ uses $-.387<t<.771$, and the infinite-window proof below uses the enclosing interval $-.387<t<.965$.
+
+\section{Weights in the critical windows}\label{sec:weights}
+We use the ordinary local weights from \cite{Aguilera}. Put $\nu=1/\mu$, $\alpha=1-\nu$, $e=2\alpha-(2\nu-1)$, $p_*=\nu-\alpha/2$, $C=5/6-\nu$ and $B=\alpha/2-C$. Write $b(s)=\alpha\ind_{s=1}+e\ind_{s=2}$. The symmetric weight $W(x,y)$ is specified by its aggregate in the six cases
+\[
+\begin{array}{c|cccccc}
+\{x,y\}&1,1&1,2&1,\ge3&2,2&2,\ge3&x,y\ge3\\\hline
+\binom{x+y}xW(x,y)&2\alpha&p_*&p_*+.04&\nu-.08&\nu-.04&\nu .
+\end{array}
+\]
+Define the kernel $\kappa(x,s)$ to be $1/s$ for $x=1$ and $s\le3$, $1/(2\binom sx)$ for $x\in\{1,2\}$ and $s\ge4$, and zero otherwise. For an oriented merge, set $\ell(w,u,x,y)=\kappa(x,x+y)\phi(w,u,x+y)$, where $w$ records another neighbor beyond $u$. Put $\phi(w,0,s)=C-b(s)/2$. For $w=1$ and $u>0$ the two columns are
+\[
+\begin{array}{c|cc}
+ &s=2&s\ge3\\\hline
+ u=1&W(1,2)-(\alpha+e)/2&W(1,s)-\alpha/2\\
+ u=2&W(2,2)/2-e/2&W(2,s)-e/2\\
+ u\ge3&0&W(u,s)/2.
+\end{array}
+\]
+For $w=0$ and $u>0$ add $\ell(0,0,u,s)-B\ind_{u=1}$. A merge has labeled weight $W$ plus its two oriented terms. Let $\Xi_A$ be the sum of those oriented terms that have a positive neighbor, excluding the two exterior wall terms. On a word of $j$ ordinary blocks totaling $n$, the balance is $I-D=\nu n-j+2C-\Xi_A$. To check it, sum the base aggregate over the splits of each block. This gives $(s-1)\nu-\alpha+b(s)$. The kernel has aggregate one for each splittable side, and the two recipient coefficients at any adjacent pair sum to its base weight less half the sum of its biases, with coefficient zero for a recipient of size one. This cancels the base merge terms. The half-biases at the ends are canceled by the walls. At a terminal singleton the excess $B$ is canceled by the adjacent orientation, or by the wall term at the merge $(1,1)$.
+
+\subsection{The terminal block in type B and in the colored family}\label{sec:signed-weights}
+Set $q=1/p$ and use the ordinary weights on the positive word. Let $\sigma(1)=.011$, $\sigma(2)=-.010$ and $\sigma(s)=0$ otherwise. Define
+\[
+ d^*(x,z)=\frac{q^x}{\binom{x+z}x}\left(\nu+\frac{C_R+\sigma(x+z)}{x+z}\right),
+ \qquad C_R-C=-\tfrac23d^*(1,0)-\tfrac13d^*(2,0).
+\]
+The equation determines $C_R$ with coefficient $1+2q/3+q^2/6>0$. At coarse zero size $z>0$ and last positive size $s$, the aggregate extraction weight at each size is $\nu+K(z,s)/z$, with $K(z,s)=C_R-b(s)/2+d^*(s,z)$. Accordingly the labeled weight for returning $x$ to the zero in a fine word ending in $u,x;z$ is
+\[
+ d(x,z;u)=\frac{q^x}{\binom{x+z}x}\left(\nu+\frac{K(z+x,u)}{z+x}\right).
+\]
+In the final ordinary merge $x,y$ add $H(x+y,z)\kappa(y,x+y)$, where $H(s,z)=-C+b(s)/2$ for $z>0$ and $H(s,0)=d^*(s,0)-2d^*(1,0)/3-d^*(2,0)/3$. If the last positive block is $v$, add in the penultimate merge $x,y$ the term
+\[
+ J=\left(H(v+x+y,z)\kappa(v,v+x+y)-\tfrac12H(2,z)\ind_{v=1}\right)\kappa(y,x+y).
+\]
+The first term cancels the final correction in the upward balance of the penultimate block. At a singleton the second term cancels that contribution, including the case of two final singletons. The defining equation for $C_R$ is exactly $H(1,0)=-H(2,0)/2$. For positive zero size this same relation follows from $3C=\alpha+e/2$. Consequently, if $\eta=d^*(s,z)-d(s,z;u)$ at the last merge, then
+\begin{equation}\label{eq:signed-balance}
+ E=I-D=\nu n-j+C+C_R-\Xi_A-J+\eta.
+\end{equation}
+Indeed the right-wall contribution and the correction $K$ leave $C_R-C+d^*(s,z)$, and the $z$ extraction sizes supply the missing $\nu z$. Formula \eqref{eq:mass} ensures the same calculation for every $p$.
+
+\subsection{The type B window}\label{sec:B}
+Take $q=1/2$. The loss in the ordinary exchange normalizer after omitting a cut is at most $.511$ on surviving cuts. For a merge of $x,y$ the losses at ordinary neighbors are bounded by $1/(x+1)-1/(x+y+1)$ and its reflection. This follows by summing the one-unit decrement of the reciprocal binomial, maximized at a unit neighbor. If the right neighbor is the zero cut, its loss is at most $2^{-y}-2^{-(x+y)}$. The only bound exceeding $1/2$ occurs for $y=1$ and is $1/2-2^{-x-1}+1/((x+1)(x+2))<.511$. Check $x\le8$ and use $1/110$ for the final term thereafter. The sole surviving neighbor of a zero extraction loses at most $1/2$.
+
+For $r=k-1$ write $Z=\sum_y\omega(V,y)$. An ordinary cut deficit from $1/2$ can be charged to adjacent blocks using $f(s)=1/2-1/(s+1)$ on each side, since $\binom{x+y}{x}^{-1}\ge1/(x+1)+1/(y+1)-1/2$. This gives at most $(s-1)/3$ per ordinary block. The terminal positive block and the zero contribute at most $(s-1)/3+1/12$ and $z/4$ respectively, by the terminal weight $2^{-s}/\binom{s+z}{s}$. Hence $Z\ge n/2-5r/6-1/12$. In the window $t<.93$ with $n\ge387$, $r/n<.2787$. Section~\ref{sec:flow} yields $\theta>.46767$.
+
+The local rational enclosures used for $\varphi_0$ are recorded below with the global bounds from the excess potentials. The lower load is at the coarse rank and the upper load is at both ranks.
+\[
+\begin{array}{c|l}
+ b_{\min}&\ge .51827\\
+ D &\ge .20957j-.228,\quad D_f\le .276033j+.33\\
+ E &[-.002741j-.339,\ .002923j+.660]\\
+ \delta &[-.119,.506]\\
+ \Lip(E),\ \Lip(D)&\le .04202,\ .585.
+\end{array}
+\]
+For the minimum weight, evaluate the full last two merge weights before taking their aggregate minima. The factor $\binom{x+y}x\kappa(y,x+y)$ takes only the values $0,1/2,1$. In the interior the ordinary minimum is $.538687$, and the extractions have aggregate at least $.550$.
+For the load bounds, cancel the unchanged terms in $G=\Xi_A+J-\eta$ and in $D-G$. In $D-G$ the terminal contribution for last sizes $u,s$ is
+\[
+ d^*(s,z)+\ind_{z=0}(C-b(u+s)/2+H(u+s,0))\kappa(s,u+s).
+\]
+Use $1,\ldots,8,[9,\infty)$ to bound the covers and compare parents with the last three sizes of the fine word fixed. In the empty-zero class with final sizes in $[9,\infty),1,1$, compare the two affected parents directly instead of differencing their independent enclosures. For the global bounds, the transition $(x,y)\to(y,z)$ in the excess potential for $hG+b'(D-G)$ is given by the two interior orientations times $h$, plus $b'W(y,z)-c(y-1)$. Use the four triples
+\[
+ (-1,0,.0005),\quad(1,0,.008),\quad(1,1,0),\quad(-1,-1,.172)
+\]
+for $(h,b',c)$, and the classes $1,\ldots,9,[10,\infty)$. The two end contributions include the reference term above, and the zero size is included in the excess. This gives a bound of the form $(j-2)r_0+c(n-j)+C_\partial$ for each of the four expressions. Substituting $n-j\le.3863j+.93$ gives the displayed rates and offsets.
+
+For clarity, the first-order term $T$ in $\varphi_0$ can be bounded without enumerating arbitrarily large words. For an ordinary block of size $s$, the splits with both pieces at least three have aggregate $\nu$. Subtracting the old merge terms leaves the reciprocal binomial of the new cut and one difference of neighbor functions at each side. The only nonsummable kernel is $1/(x+1)$ when the immediate neighbor is one. Keeping it explicitly gives
+\[
+ H^*(s)=\sum_{x=3}^{s-3}(1/(x+1)-1/(s+1)),
+\]
+with zero for $s\le5$. All other positive kernels are summable and are bounded by their full tail sums. The same separation applies to extraction from the zero with the first two extraction sizes kept apart. The ordinary split increments use the six cases $(1,1),(1,2),(1,\ge3),(2,2),(2,\ge3),(\ge3,\ge3)$ and their reflections. Compare two ordinary merges at fixed zero size, distinguishing a terminal singleton from a larger last block. For a mixed comparison, express the parent obtained by zero absorption via the append that restores the last positive block. The harmonic terms of its old last block and of the zero share the total size budget: when $r+s\le m$, use $H^*(r)+H^*(s)\le\max(H^*(m),2H^*(\lfloor(m+1)/2\rfloor))$. This follows from the decreasing increments for positive $H^*$, with the all-to-one case included. The remaining small split and append terms are rational intervals. The finite comparison is implemented by \file{conditioned\_first\_order} and the uniform comparison by \file{signed\_first\_order\_lipschitz} in \file{ventana\_critica\_b.py}.
+
+At $j\ge J=279$, $k/j<.3897$. Use $M=\lceil.3897J+1\rceil=110$ for the full harmonic budget and $M'=56$ for the reduced half budget. For $m$ above either cutoff, $H_m/m$ decreases and the corresponding ratio $H^*(m)/m$ decreases as well. In fact $H^*(m+1)-H^*(m)=1/(m-1)-6/((m+1)(m+2))$, and at both cutoffs $H^*(m)>m/(m-1)$. The size-to-rank ratios are at most $M/J$ and $M'/J$, respectively. Below the cutoffs use monotonicity of the sums themselves. This bounds the scaled errors at $279$ and gives $-.0065j\le T\le.104j$ and $I\le.2826j$. To bound the remainder in $L_0$, use $\delta^2\le.387\delta+(.119)(.506)$ and the denominator $d^2(d-.119)$. To take the difference of two rows, order their loads $D$, put the differences of reciprocals against $E$ and $-T$ at the smaller load, and take the maximum of the two directions with the corresponding signed bounds. Substitution gives
+\[
+ j\Lip(L_0)<.8735<.8743<j\theta b_{\min}/D_f.
+\]
+The estimate is applied for $n\ge387$, which implies $j\ge279$ in this window. For $260\le n\le386$ the program checks all 120 window pairs using their exact budgets, the crossed reinsertion discount of Section~\ref{sec:flow}, and the same reciprocal bounds before taking the maximum over the zero classes. The diagonal comparison in the Poisson correction vanishes, so the minimum weight for merging two unit blocks can be multiplied by $(j+1)/j$: the weight of the diagonal reinsertion is at least $1/(j+1)$. This is used only in the finite checks. The result is normalized matching throughout the fixed window for $n\ge260$.
+
+Below $260$ the program generates the window with outward rational bounds for $\log2$ and removes the supportwise descents. The 75 remaining pairs are covered by exact orbit flows, histogram certificates, fiber flows or by the Poisson tests with $\varphi_0$ and $\varphi_1$. With $\varphi_1$, center the moment at $(4/5)\delta$: the cover difference $\Delta S-(4/5)\delta$ is in $[-.387,.187]$. The potential for $S-D/4$ gives $S/D\ge1/4$ on the tested ranks. If $C_s=S(c)/D(c)$, the linear part of $\Delta U$ has numerator
+\[
+ \Delta S-\tfrac45\delta+(\tfrac45-2C_s)\delta-C_s\delta^2/D(c)
+\]
+and denominator $D(b)^2$. Unchanged terms of the nonnegative remainder in \eqref{eq:U} vary only by the denominator and are bounded by differentiating $\delta^2/[D^2(D-\delta)]$. At most nine terms per face are unmatched after symbolic cancellation. These estimates give the row Lipschitz bound in the program, with the partial correction of Lemma~\ref{lem:poisson} allowed when the exact rank ratio differs from one. The clean replay takes the union of the accepted pairs and compares it with the whole residual inventory. Thus Hall holds in type $B$ for every $n$.
+
+\subsection{The type D window}\label{sec:D}
+Start with the ordinary weights, retaining the left wall, dropping the exterior right wall and using the interior orientation whenever a right neighbor is present. If $u$ is the last ordinary size, the half-bias $b(u)/2$ is now left in the ordinary balance. Write $\Xi_{\rm int}$ for the orientations that remain. Put $C_R=-.170$, $\sigma=-.070$, $h=1/40$ and define
+\[
+\begin{aligned}
+ d_0^*(s,z)&=\frac{\nu+C_R/(s+z)}{2^s\binom{s+z}s},
+ & d_{01}^*(y)&=\frac{\nu+(C_R+\sigma\ind_{y=2})/y}{2^{y-1}},\\
+ K_0(z,s)&=C_R-b(s)/2+d_0^*(s,z),
+ & \Phi_1(y)&=C_R-b(y)/2+d_{01}^*(y),\\
+ \Phi_2(u)&=C_R-\alpha-b(u)/2+2W(u,1)+h\ind_{u=2}.
+\end{aligned}
+\]
+In $T_0$ use aggregate $\nu+K_0(z,s)/z$ at each of the $z$ extraction choices, counting the two branches. In $T_1$ add aggregate $\Phi_1(y)$ to the split with right piece two if $y\ge3$, and right piece one if $y=2$. Denote the kernel dividing this aggregate by the split multiplicity by $\kappa_1$. For $y=3$ also transfer labeled weight $h/2$ from $(1,2)$ to $(2,1)$. Write $\tau(v,y)$ for the resulting signed transfer at the last merge. In $T_2$ distribute $\Phi_2$ over the last ordinary splits by $\kappa$.
+
+These weights give $E=\nu n-j+C+C_R-\Xi_{\rm int}+R_i$ in $T_i$. In terms of the two consecutive terminal sizes $v,s$, $v,y$ or $v,u$ as appropriate, the remainders are
+\[
+\begin{aligned}
+ R_0&=\frac{b(v)/2-d_0^*(v,s+z)}{(s+z)2^s\binom{s+z}s},\\
+ R_1&=\frac{\sigma\ind_{y=2}+b(v)/2-d_0^*(v,y)}{y2^{y-1}}
+ -\Phi_1(v+y)\kappa_1(y,v+y)-\tau(v,y),\\
+ R_2&=-\Phi_2(v+u)\kappa(u,v+u)
+ -\ind_{u=1}(C_R+\alpha/2+\Phi_1(2)+\phi(1,v,2)).
+\end{aligned}
+\]
+In $T_0$ the difference is the reference return weight minus the actual one. The same difference in $T_1$ also removes the ordinary terminal correction and the transferred weight. In $T_2$ the ordinary support has $n-1$ labels and $j-1$ blocks, contributing $\alpha$ more than $\nu n-j$. The distinguished singleton has two possible parents, contributing $2W(u,1)$, with additional total $h$ if $u=2$. For $u\ge2$ these terms cancel with $\Phi_2$. The remaining singleton case yields the indicator term. This gives the identity before any interval estimates.
+
+\paragraph{Contraction near the mode.}
+Use the metric with cost $5/12$ for exchanging tips, one for exchanging two path nodes, and $\gamma=17/24$ for a mixed exchange. These costs arise by averaging the individual node costs, with tips of cost $5/12$ and path nodes of cost one. The normalizer satisfies $Z\ge Z_*=n/2-5(k-1)/6-1/6$. On an ordinary component, use the same deficit charges as in type $B$. The component of the branching node with $m$ omitted nodes can be charged at most $m/3+1/6$. With zero tips attached it has at most three flanks of charge $1/2-1/(m+2)$ each. With one attached there are two flanks of charges $1/2-2^{-m}$ and $1/2-1/(m+2)$. With two attached there is one flank, of charge at most $1/2-1/(2(m+1))$, plus the ordinary charge on the other side. If the junction is retained and both tips are omitted, they are isolated, and contribute charge $1/3$ together. At that cut the exact weight with $R$ omitted path nodes on the other side is $2^{-R}/((R+2)(R+3))$. For $R\ge1$ the ordinary component contributes at least another $1/6$.
+
+For a common deletion, use the notation of Section~\ref{sec:flow} and let $c(y)$ be the individual node costs. The increase in expected distance is at most
+\[
+ \frac{P_a}{Z(V)}-\frac{1+c(b)}2\frac{\omega(V,b)}{Z(V)}
+       +\frac{1-c(a)}2\frac{\omega(V',a)}{Z(V')},
+ \quad P_a=\sum_{y\notin V\cup V'}\frac{1+c(y)}2(\omega(W,y)-\omega(V,y)).
+\]
+To see this, couple equal insertions and count the individual costs added or removed in the symmetric difference on the residual mass. Replace the difference of the two common insertion masses by the difference of the exclusive masses. The two tip choices have identical common laws by symmetry. For a path exchange, ordinary two-flank losses are at most $1/2$. When the new component includes the junction and neither tip, its final tip weights are $1/(m+2)$, and each common tip loss has coefficient $\gamma$. If the removed cut is the junction with $R$ previously omitted path nodes to its right, the path-side decrement is at most $1/(R+2)-1/(R+3)$, while the two tip decrements are $1/2-1/(R+3)$. When a path cut to its right joins components of sizes $L\ge1,R\ge0$, the sum of the tip losses and the right loss is bounded by
+\[
+ \ell\gamma/(L+2)+1/(R+2)-(1+\ell\gamma)/(L+R+3),
+\]
+where $\ell$ counts common tips. For $R=0$ it is at most $1/2$. For $R\ge1$ maximize over fixed total at $L=1$ or $R=1$. If exactly one tip is already in the junction component, the other tip's contribution is at most $\gamma/4$ plus $1/2$ on the path side. If one enters the junction itself in this case, its tip decrement is $1/2-2^{-R-2}$ and the path decrement is at most $1/(R+2)-1/(R+4)$. If both tips were present only the path side changes. A flank touching two isolated tips or a $D$ component starts with weight at most $1/6$.
+
+For a mixed exchange whose deleted cut is on the path, the exclusive tip is omitted from $P_a$, and the listed losses are at most $1/2$. For a deleted tip and a crossed path cut, the total positive numerator is at most $1/3$: with the junction absent it is at most $1/6+7/48$, with one tip in the resulting component of size $m\ge2$ it is at most $2/(m+1)-1/(m+2)-\gamma 2^{-m}$, and with both tips it is at most $1/4+7/96$. The first two inequalities follow by the path reciprocal decrement, and the last uses the old tip weight at most $1/4$. Thus the increase per common deletion is at most $\gamma$ times the edge distance divided by $Z(V)$, since $1/2\le\gamma^2$. The uniform Poisson contraction parameter exceeds $.2629$ in the critical window, using $r/n<1-1/1.3863$ and the sharper additive offset from $t<.965$.
+
+For smaller ranks retain the negative crossed term and use local savings in the denominator. The savings over $Z_*$ for an ordinary component of size $m$ are $m(1/3-1/(m+2))$. For the fork component subtract the flank charges above from $m/3+1/6$. When distinct components share a cut, include the nonnegative slack $1/2-1/(L+2)-1/(R+2)+\binom{L+R+2}{L+1}^{-1}$ for two path pieces. The crossed profiles enumerate the affected component and the crossed cut within the budget $r=k-1$. At fixed size the extremes of the losses occur at an extreme split, by convexity of reciprocals and powers of $1/2$. The saving and the crossed weight are minimized at balanced path splits. At the fork the three possible tip counts are enumerated individually. Dividing the positive numerator, after the crossed discount, by the distance and by the improved denominator gives $h$ and hence $\theta=1-rh$. To lower-bound $\theta$ throughout a band ending at $J$, set $R=\lfloor .3863J+.965-1\rfloor$ and $l=1/(2(1-1/1.3863))-5/6$. Then $r/(Z_*+s)\le R/(lR+s)$ for each saving $s$. These are the two versions of the contraction calculation in \file{contraccion\_cruzada\_d.py}.
+
+\paragraph{Window loads.}
+The coarse-to-fine link is checked with $\varphi_1$. The refined loads in the whole window satisfy
+\[
+\begin{array}{c|l}
+ b_{\min}&>.3976\\
+ D &\ge .20957j-.710,\quad D_f\le .276033j+.700\\
+ E &[-.002741j-.402,\ .002923j+.666]\\
+ \delta &[-.099,.694]\\
+ \Delta S-(4/5)\delta&[-.589,.263].
+\end{array}
+\]
+The load inequalities compare with the ordinary word after removing its right wall and changing the orientation of its penultimate merge. The changes in $D$ lie in $[-.038,.111]$, $[0,.319]$, $[0,.631]$ in the three classes. The $T_2$ comparison uses $j-1$ ordinary blocks on $n-1$ labels. The error comparison uses the explicit $R_i$ above with those same size classes. For an exchange the combination $\Delta G+u\Delta D$, $G=\Xi_{\rm int}-R_i$, is bounded in absolute value by $.078$ times distance for $u\in[-.0132,.014]$. This uses the two endpoints of $u$ after identical terms have been canceled. The Lipschitz bound for $I/D$ follows by substitution of $E/D$ and division by the coarse load. Interval tables for $D$, $E$, and the exchange combinations are computed by \file{geometria\_d.py}; for the moment use \file{momentos\_d.py}. The suffix enumeration distinguishes ordinary exchanges and a mixed exchange before taking the two extrema, and the two tip fusions of $T_2$ both occur in the moment.
+
+For the uniform calculation set $d=.20957j-.710$, $f=.276033j+.700$. The ratio $C_s=S/D$ is at least $1/4$ for the tail. The lower potential for $S-D/4$ applied to interior transitions gives a tilted contribution at least $.04355$ per transition, with loss less than $.098$ at the ordinary ends and $.146$ for the special terms. Subtract $.055(.3863j+.965)$ for the excess and use at least $j-8$ interior terms. The upper ratio is bounded by $.4306+.088/d$ from the potential for $S-.4306D$, or by $.4657+5(.369)(.694-.4657)/d$. In the latter bound all but five increments are at most $.4657$ and the exceptional merge weights are at most $.369$. For $Q_1$ in \eqref{eq:U}, let $B_a=a^2/[d^2(d-a)]$. There are at most eight unmatched terms on each side of a cover, of which at most five are exceptional. Symbolic cancellation matches all others by weight and increment. Their derivatives in the common denominator variable are bounded by $B_a(2/d+1/(d-a))$ for $a=.4657$ or $.694$. Thus on a cover one may bound the remainder variation by
+\[
+ .369(5 B_{.694}+3 B_{.4657})+
+ .694\left(f B_{.4657}(2/d+1/(d-.4657))
+ +5(.369)B_{.694}(2/d+1/(d-.694))\right).
+\]
+Combine this with the centered linear-part identity of Section~\ref{sec:B}. In a mixed exchange retain the common fine denominator and use the narrower tip increment $[-.319,.154]$ for the centered moment. The insertion law is coupled at shared sites and at the common fine face. If its unmatched mass is at most $\tau$, the variation of its expectation is bounded by $(1+\tau)W_o$ for ordinary exchanges and by $(1-\tau)W_m+2\tau W_o$ for mixed ones. Here $W_o,W_m$ bound the changes in the inverse of $D_1$ according to the exchange class. The sum of unnormalized shared-site changes on an ordinary cover is at most $.554$, and on an extraction at most $.925$. These follow by cancellation of the constant aggregate $\nu$ away from the split ends. Across two parents it follows that one can use
+\[
+ \tau=\min\left(1,\frac{.554+.925+.738-.3976+.793+.078}
+                              {2(d-.002741j-.402)}\right).
+\]
+Combine the estimates by writing $L_1=(I/D)\E[1/D_1]$. Divide the mixed bound by $17/24$ and use maximum edge distance one for the Poisson correction. The required contraction is the resulting Lipschitz bound divided by $.3976(d-.694)/(fd)$. Its scaled numerator decreases and its scaled denominator increases, as seen directly after writing each load bound as a rate plus an offset divided by $j$. For $j\ge17000$ the resulting requirement is less than $.2629$. For $480\le j<17000$, compare the requirement at the lower end of each consecutively covering band to the contraction lower bound at its upper end. The program checks this using the uniform profiles above. Hence $j\ge480$ in the window suffices, and $1.3863(479)+.965<666$ gives the infinite end of the range.
+
+\paragraph{Finite comparison.}
+In the finite window the denominator bounds use the actual $n-j$ and an outward enclosure for $t$. At the fine rank the ordinary word in $T_2$ has size $n-1$ and $j$ parts, so its excess over $\mu j$ is negative. The fine lower load can be taken to be $.20957j-.268$. The program preserves the budgeted lower ratio for $S/D$ even when it is below $1/4$. For the upper ratio it uses the local bound and the potential above, and for $D_1$ it uses \eqref{eq:U} with the exceptional merge weights. The exact finite lower aggregate is at least $.442$ except for terminal splits with one piece at least 13 and the other one or two in $T_2$. For those splits use $.3976+W(n-j+1,1)$ and compare the load to the word with the terminal block removed. At size 20 or more the load increment is at most $.089$ and in the interval from 14 to 19 it is at most $.125$. To bound $D(c)D_1(b)$, split the interval of $D(c)$ at its upper bound minus $1/4$ and use $D(b)\ge D(c)-.099$ on the upper piece.
+
+The direct exchange comparison for the moment uses the convex envelope in the center $p'$ of $|\Delta S-p'\Delta D|$. The three centers $3/5,4/5,1$ have upper bounds $(.627,.735,.899)$ for ordinary and $(.394,.486,.577)$ for mixed exchanges. Extrapolate by the known load-change bound. For the quadratic remainder, one may compare both parents directly, with at most fifteen unmatched terms per parent after cancellation, of which at most five are exceptional, or compare them via their common fine face. The better bound is used. These are inequalities on the same weights and moment as in the uniform test. The complete finite command checks the finer moment, load and positivity enclosures before scanning ranks. It also checks the overlapping normalized window for $n\ge297$ using the direct exchange estimates. The finite Poisson scan accepts 300 of its 322 candidates. It allows the partial correction with the ratio computed from \eqref{eq:dranks}. Combining these checks with the signed-support descents, the exact orbit flows through $D_{15}$ and the supplied histogram and transfer certificates leaves an empty inventory through $665$. The finite and uniform ranges therefore cover every $D_n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The ordinary theorem handles type $A$, and Sections~\ref{sec:B} and \ref{sec:D} give Hall in types $B$ and $D$. In type $I_2(m)$ the nontrivial incidence graph is that of an $m$-gon, and its two sides are regular. For $F_4,H_3,H_4,E_6,E_7,E_8$ the program \file{complejos.py} computes parabolic orders on each omitted subset and verifies the exact orbit flows. This exhausts the finite irreducible classification. For the Sperner conclusion, the rank polynomial of a finite Coxeter complex is obtained from its Eulerian polynomial $h$ as $(1+x)^r h(x/(1+x))$, where $r$ is its Coxeter rank. Real-rootedness of the Eulerian polynomial \cite{SavageVisontai} implies log-concavity of the rank sizes by Newton's inequalities. The chain argument in Section~\ref{sec:flow} completes the proof.
+\end{proof}
+
+\section{All numbers of colors}\label{sec:colors}
+Let $N_j(p)=\sum_s\binom ns p^sT(s,j)$. The rank polynomial satisfies $P_0(x)=1$ and
+\[
+ P_{n+1}(x)=(1+px)P_n(x)+px(1+x)P_n'(x).
+\]
+To obtain this recurrence, insert a new label in the zero, in an existing block, or as a singleton in a new position, with $p$ choices of color in the two latter cases. Inductively the $n$ roots of $P_n$ are simple in $(-1,0)$. At these roots the sign of $P_{n+1}$ is opposite to that of $P_n'$ and the endpoint values are $(1-p)^{n+1}$ and $1$. Thus there is a new root in each gap and in both end intervals. In particular the ranks are log-concave.
+
+\subsection{The crossing reduction}
+The ordinary supportwise descent applies whenever $T(n,j+1)\le T(n,j)$. Likewise, if the type $B$ pair is ascending in size, its Hall flow lifts to every $p\ge2$ by the support scaling in Section~\ref{sec:outside}. There remain only pairs in $-.387<t<.6634$ that are ascending in ordinary type and descending in type $B$. For such a pair the coefficients of $N_{j+1}(p)-N_j(p)$, in increasing degree, have exactly one sign change from negative to positive. This is the monotonicity of $T(s,j+1)/T(s,j)$ in $s$. The difference is negative at two and has positive leading coefficient. Descartes' rule gives one positive root, greater than two.
+
+An ascending certificate at $p_0$ extends upwards by the same scaling with $(p/p_0)^{s_c}$. A descending certificate at $p_0$ extends downwards: multiply the edge by $(p/p_0)^{s_b}$ for $p\le p_0$. This gives the exact fine mass and never exceeds the allowed coarse mass since $s_b\ge s_c$. It suffices to check the largest integer on the descending side and the smallest integer on the ascending side, or just the equality value if it is an integer. The endpoint $p=2$ is already certified. Endpoints are found by Horner evaluation and integer bisection. The sign of the polynomial and the one-change argument certify that this enumeration covers all colors in the finite order range.
+
+\subsection{The uniform window above order 419}\label{sec:color-tail}
+For $n\ge420$ the critical window implies $j\ge300$. Use the weights of Section~\ref{sec:signed-weights} with $q=1/p$ and the rescaling \eqref{eq:pre}. We give the uniform bounds and the derivation of the final inequality. The interval routines in \file{cola\_colores.py} use 200 cells of width $1/400$ on $[0,1/2]$ for the boundary weights, eight cells of width $1/16$ for the load increments, and four cells of width $1/8$ for the residual and moment. The endpoint $q=0$ is included in the inequalities by continuity of the weight formulas. For a size tail, the factor $q^x/\binom{x+z}{x}$ is bounded at the lower sizes and by zero on the other side. The two orientations of a shared merge are canceled before subtracting loads.
+
+The boundary enclosures are $-.140\le C_R\le.112$, $-.253\le H\le.001$, $-.009\le J\le.010$, and $-.006\le\eta\le.017$. The extraction aggregate is in $[.579,.834]$. The four enclosures for $J-\eta$ are, in increasing $q$,
+\[
+ [-.0132,.0045],\qquad[-.0161,.0045],\qquad
+ [-.0158,.0045],\qquad[-.0136,.0125].
+\]
+The maximal difference of the ordinary orientation sums under an exchange is $.048$, so \eqref{eq:signed-balance} gives $\Lip(E)<.075$. For final splits with total two or three the weights are checked individually. For larger splits with final piece one or two the lower aggregates are $\nu-\alpha/2+.04+(C-.253)/2$ and $\nu-.08-\alpha/4+(C-.253)/2$. The remaining final splits have no negative correction. The penultimate aggregate loses at most $.018$ and the ordinary minimum is $.538687$. The two terminal corrections add at most $.001$ or $.051$ to the ordinary maximum $.738$. These estimates give
+\begin{equation}\label{eq:color-loads}
+ .501\le\wt\le.834,\quad -.257\le\delta\le.640,
+ \quad \Lip(D)\le.897,\quad |E|\le.00628j.
+\end{equation}
+In particular each labeled weight is at most $.417$. The cover bounds follow from the ordinary base and orientation increments plus the change in the terminal reference and residual. For an exchange both covers are evaluated at a common fine suffix. Relative to the load on the positive word the extra load is in $[-.136,.428]$, by adding the last wall correction, the penultimate correction and the return weight. Applying the ordinary load potentials at the coarse and fine ranks, with $t+\mu<2.051$, gives
+\[
+ d_*j\le D\le f_*j,\qquad d_*=.2063,\quad f_*=.27954.
+\]
+For $E$ the orientation bound $.00361j+.017$ and the boundary terms in \eqref{eq:signed-balance} give $|E|\le.00361j+.8$, which yields \eqref{eq:color-loads} for $j\ge300$.
+
+The ordinary part of the insertion normalizer alone is at least $n/2-5(k-1)/6-1/2$ by the deficit charges in Section~\ref{sec:B}. The surviving-cut losses are still bounded by $.511$: with a nonempty zero the terminal loss for a right singleton is at most $1/4$, and with an empty zero the bound is $q-q^s+1/(s(s+1))$ for a fused size $s$. The latter is increasing in $q\in[0,1/2]$ and is covered by the signed bound. At the zero itself only the adjacent ordinary cut loses weight. Since $(k-1)/n<.279$, the ordinary exchange coupling gives $\theta>.463$.
+
+For the moment, compute $\Delta S$ by multiplying the labeled weight at each merge by the change in load after that merge. Cancel identical monomials between the two states, then eliminate the sizes in consecutive windows of at most seven. For the left wall there are five contexts, for the right wall six, and one interior context suffices by translation. The zero classes empty and positive are separated. The exact bounds are $-.510415\le\Delta S\le.861543$ on a cover, so $|\Delta S|<1.373$ on an exchange. With $m_*=.640$, \eqref{eq:U} gives $|U|\le\epsilon=m_* /(d_*j)$ and $0\le Q_1\le m_*^2/(d_*j)^2$. Also $|S|\le m_*D$. Comparing the two values of $S/D^2$ by placing the smaller load against the difference of the reciprocal squares gives
+\[
+ \Lip(U)\le\frac{1.373+2m_*(.897)+m_*^2}{d_*^2j^2}<69/j^2.
+\]
+Write $a_*=.075/d_*+.897(.00628)/d_*^2$. The ratio $I/D$ has Lipschitz bound $a_*/j$ and is at most $1.031$. Couple the insertion laws at the shared sites, matching also the two insertions of the common fine face. After normalization the total variation is at most $(.834-.501)/(.834+.501)<.25$. Indeed the ratio of the maximum to minimum relative density is at most $(.834/.501)^2$, and the secant bound on $(x-1)_+$ at fixed ratio is maximized when the product of those two endpoints is one. Coupled insertions have exchange distance at most one, and unmatched insertions at most two. Therefore
+\[
+ j\Lip(L_1)\le\frac{a_*}{1-\epsilon}
+       +\frac{1.031(1.25)69}{j(1-\epsilon)^2}<.804.
+\]
+The scaled positivity threshold is at least $.463(.501)/(f_*(1+\epsilon))>.821$. The upper bound decreases and the lower bound increases with $j$. Their strict comparison at $300$ is rational and uniform in $p$. This proves normalized matching in the critical window for $n\ge420$.
+
+\subsection{Exact endpoint checks below order 420}
+For $n\le77$ apply integer orbit flows and rational histogram certificates to the endpoint pairs. Some certificates route part of a column through the singleton extraction between adjacent support fibers. In such a certificate use $\rho=N_{j+1}(p)/N_j(p)$, $C_z=T(n-z,j)$, $F_z=T(n-z,j+1)$, $B_z=\binom nz p^{n-z}$, and
+\[
+ \lambda_z=\frac{\sum_{y\le z} B_y(F_y-\rho C_y)}{B_z(n-z)T(n-z-1,j)}.
+\]
+Check $0\le\lambda_z\le1$ at every nontrivial fiber. The edge from a fine face ending in a singleton to its zero-absorption parent receives $\lambda_z$. There are $pz$ such edges to children from each coarse face of zero size $z$. The remaining within-fiber flow has unit fine columns except for the singleton terminal columns, of load $1-\lambda_z$. The coarse bound is $1-pz\lambda_{z-1}$, with the appropriate Hall direction. At support $j$ the total coarse row load equals $\rho$ by the telescoping balance, so that last fiber needs no extra certificate. The verifier checks the within-fiber loads after these changes.
+
+For $78\le n\le419$, use the same local weights and the exact crossed contraction. To compute it, discard the terminal cut weight when forming a lower bound for $Z$. The resulting base is $(n-1)/2-5r/6$, $r=k-1$. The savings for the ordinary and terminal positive blocks of size $s$ are respectively $(s-1)(1/3-1/(s+1))$ and $(s-1)(1/3-1/(2(s+1)))$, and the saving of the zero block is $z/3$. For the crossed insertion discount, enumerate the two components at the crossed cut within the budget left by the first omitted cut. Use $1/2-(s-1)/(s(s+1))$ for the loss at the flanks of an ordinary merged size $s$, and keep just one flank if a crossed cut is adjacent. If the merged block is terminal, with right piece $y$, replace the loss by
+\[
+ \frac1{s-y+1}-\frac1{s+1}+\max(q^y-q^s,q^y/(y+1)).
+\]
+With a newly enlarged zero of size $z$, use $\max(1/3,1/2-q/(z+1))$ if disjoint and zero if adjacent. Subtract the crossed weight and maximize the resulting ratio to the improved lower bound for $Z$. The intersection argument in Section~\ref{sec:flow} justifies the resulting $\theta$.
+
+For the correction test, use the actual $n,j,p$ in the load bounds. In \eqref{eq:U} all but four merge increments lie in $[-.011,.466]$, and the total exceptional labeled weight is at most $4(.417)$. If $\delta\in[\delta_-,\delta_+]$ and $m=\max(|\delta_-|,|\delta_+|)$, this gives
+\[
+ |S|/D\le.466+4(.417)(m-.466)_+/d_+,
+ \quad
+ Q_1\le\frac{.466^2+4(.417)(m^2-.466^2)_+/d_+}{d_+d},
+\]
+where $d,d_+$ are the coarse and fine lower bounds. Use the same estimate with the negative increment bound for the lower ratio. The program also compares the expansion at $D-.2275$, with bound $.2385$ on the ordinary centered increment, and keeps the tighter result. Local changes in $D,E,S$ are matched by the common fine suffix and by the occupancy of the zero block. At endpoints that require finer bounds, interval enclosures are computed with the exact rational $q=1/p$. The insertion distance is reduced by the mass of the common refinement, at least $b_{\min}/(.834 k)$. The sharper variation estimate used when needed comes from the sum of absolute shared-site changes on the two covers, plus the difference between the two total loads. These bounds give a finite comparison for $\Lip(L_1)$ and the positivity threshold. When necessary apply the ordinary Hall fraction with the exact value of $\rho$. Any included histogram certificate is checked independently of these bounds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:colored}]
+Above order $419$, the uniform window estimate and the exterior comparisons cover all pairs. The finite programs verify 30 endpoints for $n\le77$ and 145 for $78\le n\le419$, excluding the already covered endpoint $p=2$. In the second range 139 are normalized, four are accepted by the ordinary Hall correction, and two by stored certificates. The support and color scaling arguments cover every other pair. Unimodality and the chain argument give Sperner.
+\end{proof}
+
+\section{Strong Sperner and normalized matching bands}\label{sec:additional}
+We first give the chain criterion used for the finite strong Sperner assertions and for the partial assertions in the infinite families.
+
+\begin{lemma}[Normalized tail]\label{lem:tail-sperner}
+Suppose $N_0,\ldots,N_n$ is unimodal, every rank below $a$ matches upward, and consecutive ranks from $a$ to $n$ admit normalized matching. If at least $k$ ranks in that tail have size at least $N_a$, the poset is $k$-Sperner. In particular, if $N_a\le N_n$, the poset is strongly Sperner.
+\end{lemma}
+\begin{proof}
+Start a random chain uniformly on rank $a$ and extend it upward by normalized transitions. Extend it downward by the fixed injective matchings, where possible. Its inclusion probabilities are $1/N_r$ for $r\ge a$ and $1/N_a$ below $a$. A $k$-family has total inclusion probability at most $k$. The largest possible cardinality with that budget is obtained by filling ranks with the cheapest inclusion probabilities. If at least $k$ tail ranks have size at least $N_a$, the $k$ largest tail ranks give that maximum and are also $k$ largest ranks of the poset.
+
+If $N_a\le N_n$, all tail sizes are at least $N_a$. This settles $k\le n-a+1$. For larger $k$, put $u=n-k+1$. The $k$ largest ranks may be taken to be $u,\ldots,n$. Scale the normalized flows in the tail to total $N_a$, so each vertex has capacity at most one. Integrality yields $N_a$ disjoint saturated chains crossing the tail. Extend them downwards by the fixed matchings. Those reaching $u$ cover all lower ranks and each uses exactly $k$ vertices of the top-size interval. A $k$-family uses at most $k$ on each such chain. Every vertex outside those chains already lies in the top-size interval. This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:strong}
+The six exceptional irreducible complexes, the dihedral complexes, and the types $D_4$ through $D_{18}$ are strongly Sperner. The same holds for $E_i\times E_j$ with $6\le i\le j\le8$.
+\end{proposition}
+\begin{proof}
+For the dihedral complexes use regular polygon incidence and the unique minimum. For all other cases compute orbit flows in the indicated diagram, using its disjoint union for a product. The output of \file{complejos.py --strong-tail} verifies log-concavity, upward injections before the start of the normalized tail, and the chamber bound in Lemma~\ref{lem:tail-sperner}. The starting ranks in the following table are the first possible ones for the respective normalized tails.
+\[
+\begin{array}{c|l}
+ a&\text{types}\\\hline
+ 0&F_4,H_3,H_4,\ D_4,\ldots,D_7\\
+ 2&E_6,E_7,E_8,\ D_8,\ldots,D_{14}\\
+ 3&D_{15},\ldots,D_{18},\ E_6\times E_6,\ E_6\times E_7\\
+ 4&E_6\times E_8,\ E_7\times E_7,\ E_7\times E_8,\ E_8\times E_8.
+\end{array}
+\]
+For products the Coxeter complex is the join of the factors, so the face-poset ranks add. The orbit network for the disjoint diagram is consequently the network for the required product.
+\end{proof}
+
+\begin{theorem}\label{thm:bands}
+The following consecutive pairs $j,j+1$ admit normalized matching. In the same range of $n$, the listed bound on $k$ guarantees $k$-Sperner. The ordinary row uses $n$ labels and $j$ blocks, so it describes $A_{n-1}$.
+\[
+\begin{array}{lrrr}
+ \text{family}&n\text{ at least}&j/n\text{ at least}&k\text{ at most}\\\hline
+ A_{n-1}&104000&.657&\lfloor.122n\rfloor\\
+ B_n&30000&.659&\lfloor.114n\rfloor\\
+ B_n&104000&.659&\lfloor.119n\rfloor\\
+ D_n&100000&.702&\lfloor.036n\rfloor .
+\end{array}
+\]
+Here $j<n$ in each row.
+\end{theorem}
+
+\subsection{The range next to the chambers}\label{sec:top}
+Let the Coxeter rank be $r$, let $U$ be an omitted set, put $w(U)=2^{|U|}/|W_U|$ and set $u_i(U)=w(U+i)/w(U)$ for $i\notin U$, zero otherwise. The $u_i$ decrease under inclusion, are at most one, and have value one if $i$ has no omitted neighbor. Let $A(U)=\sum_i u_i(U)$, and suppose an omission decreases $A$ by at most $b$.
+
+On omitted sets of size $k-1$, put $R=r-k+1$. Insert $i$ with probability $u_i(U)/R$, then remove a uniformly chosen member of $U+i$, with the unused probability assigned to staying. The kernel $M$ is reversible for $\mu_{k-1}(U)\propto w(U)$, since the stationary off-diagonal mass through $U+i$ is proportional to $w(U+i)/(kR)$. If $A(U)\ge d$ throughout the rank, common insertion mass at a pair of distance one is at least $(d-b)/R$ by comparison to their intersection. The unmatched mass is at most $b/R$ and on common insertion the following removals can coalesce with probability $1/k$. Thus the contraction decrement is at least $(d-b(k+1))/(kR)$. Set $\bar A=\E_{\mu_{k-1}} A$ and $g=R^{-1}\sum_{m\ge0}M^m(\bar A-A)$. For $d\ge2bk$ the series converges and $\Lip(g)\le k/(k-1)$. Redistribute the uniform downward deletion mass from $S$ of size $k$ to each $U\subset S$ of size $k-1$ using the factor
+\[
+ 1+g(U)-k^{-1}\sum_{U'\subset S,\ |U'|=k-1}g(U').
+\]
+It is nonnegative, has mean one over $U\subset S$, and corrects the deletion marginal $\mu_{k-1}(U) A(U)/\bar A$ to $\mu_{k-1}(U)$. This follows from $R(1-M)g=\bar A-A$. For $k=1$ the smaller omitted rank has one orbit and the construction is immediate.
+
+For type $A$, $b=5/3$ suffices. When a cut with two nonempty neighboring omitted runs is removed, its weight is at most $1/3$, and each of the two flank losses at most $2/3$. With no omitted neighbors the cost is one plus at most $1/3$ on each flank. With a single omitted run of length $s\ge2$ the cost and its flank loss sum to at most $4/(s+2)$. The opposite flank loses at most $2/3$ if it has an omitted neighbor already, or $1-2/(s+3)$ otherwise. For $s=1$ the flank adjoining the run loses at most $1/6$ in the isolated case and $1/3$ otherwise. These bounds give $5/3$ in all cases. For type $B$, only the last two fusions differ. A fusion with the zero loses its own weight at most $1/2$ plus at most one at its other neighbor, except for a terminal singleton and empty zero, when the sum is at most $5/3$. To merge positive sizes $a,b'$ adjacent to the zero, bound the two ordinary contributions and the zero loss as follows. For $(1,1)$ they total at most $1+1/3+1/2$. For both sizes at least two they total at most $1/3+2/3+1/2$. For $a=1,b'\ge2$ the ordinary part is at most $4/3$ and the zero loss at most $1/2$. For $a=2,b'=1$ they total at most $1+3/4$. For $a\ge3,b'=1$ the ordinary part is at most $7/10$ and the zero loss at most one. This gives $b=11/6$.
+
+In type $D$, $b=2$ suffices. For an isolated added cut the lost weight is one and at most three flank losses of $1/3$ remain. A nonisolated added cut has weight at most $2/3$. If the new component contains the junction and neither tip, let $h$ be the size of its old left segment reaching the junction and $s$ the new size. For $h>0$ the two tip losses and the lost cut have total at most $4/(h+2)$, from the tip weights $2/(h+2)$ and $2/(s+2)$. The other flank has cost at most $2/3$, or, if isolated, the exact total is at most $1+6/(h+2)-6/(h+3)$. For $h=0$ the two tips and the lost cut contribute $2/(s+1)+2-4/(s+2)$. At the right flank add at most $2/(s+1)-2/(s+2)$ or $4/((s+1)(s+2))$ according as it is isolated or already has an omitted neighbor. The other cases have at most two flanks. If both are nonisolated their weights and the lost weight are each at most $2/3$. With an isolated flank away from the junction, the lost weight and that loss total at most $2/(s+1)+1-2/(s+2)\le7/6$. If the added cut is the junction and exactly one tip joins, its weight is at most $1/3$ if it also joins the path, and the isolated tip loss at most one. With just one tip joined, each isolated flank loses $1/2$ and the other possible flank weighs at most $2/3$. A component containing both tips has at most one flank. These estimates give the bound two.
+
+In type $A$ use $d=r-b(k-1)$. In types $B$ and $D$ double the normalizer floors from the window proof, giving $d\ge r-5(k-1)/3-1/6$ and $d\ge r-5(k-1)/3-1/3$. The criterion $d\ge2bk$ covers, respectively, $j\ge4n/5$ in the ordinary indexing, $j\ge9n/11$ in $B_n$ and $j\ge14n/17$ in $D_n$.
+
+\subsection{The rank-dependent weights}\label{sec:tuned}
+For each cell $[\xi_-,\xi_+]$ of $\xi=n/j$, set $\alpha=(\xi_-+\xi_+)/2-1$ and fix $\rho$ as in Appendix~\ref{app:cells}. Use the same parameters on all ranks used in the comparison. Replace the ordinary parameters of Section~\ref{sec:weights} by $b(1)=\alpha$, $b(2)=2\alpha/\rho-1+\alpha$, $b(s)=0$ for $s\ge3$, $C=(2\alpha+\rho b(2))/(4+2\rho)$, $B=\alpha/2-C$. The six base aggregates become
+\[
+ 2\alpha/\rho,\quad 1-\alpha/2,\quad 1-\alpha/2+1/18,
+ \quad 1-2/18,\quad 1-1/18,\quad 1.
+\]
+Allocate the interior coefficient $\rho W(u,s)-(b(u)+b(s))/2$ fully to the larger recipient when one size is one or when one is two and the other at least three. Split it in half for two twos or two sizes at least three. The coefficient is zero for two singletons. Keep the kernel $\kappa$ and the exterior coefficient $C-b(s)/2$, and use $\rho\ell(0,0,u,s)-B\ind_{u=1}$ as the near-wall addition. The same cancellation as before gives $E_\rho=I-\rho D=n-(1+\alpha)j+2C-\rho\Xi_A$. The wall identity for two singletons is $\rho(C-b(2)/2)/2=B$.
+
+For $B$, the definitions of Section~\ref{sec:signed-weights} apply with $q=1/2$, baseline aggregate one, $\sigma(1)=.015$, $\sigma(2)=-.014$, and with $d^*$ multiplied by $\rho$ when it appears in the wall and extraction corrections. In particular $H(s,0)=C_R-C+\rho d^*(s,0)$ and $H(s,z)=-C+b(s)/2$ for $z>0$. Determine $C_R$ from $H(1,0)=-\rho H(2,0)/2$, with positive coefficient $1+\rho+\rho^2/16$. In the penultimate correction also multiply the parenthesized expression defining $J$ by $\rho$. Canceling the final and penultimate corrections in the same order gives $E_\rho=n-(1+\alpha)j+C+C_R-\rho\Xi_A-\rho(J-\eta)$.
+
+For $D$, use the fork weights of Section~\ref{sec:D} with baseline one, $\sigma=-.097$, $h=.035$, and multiply $d_0^*,d_{01}^*,2W(u,1)$ and $h\ind_{u=2}$ by $\rho$ where these terms occur in $K_0,\Phi_1,\Phi_2$. In addition, for the last two ordinary sizes $v,u$ of a $T_2$ word, distribute the aggregate
+\[
+ P(v,u)=\rho\Phi_2(v+u)\kappa(u,v+u)
+ +\ind_{u=1}\big(C_R+\alpha/2+\rho(\Phi_1(2)+\phi(1,v,2))\big)
+\]
+over the splits of $v$ by $\kappa$. Determine $C_R$ from $P(1,1)=0$, a linear equation of coefficient $1+3\rho/2+\rho^2/4$. The kernel gives $P(1,u)=0$ for $u\ge2$, so no aggregate is assigned to an indivisible block. Before this correction the residual in $T_2$ is $-P(v,u)$. Afterwards it is just $-\rho$ times the added labeled merge term. The other two classes use the balance in Section~\ref{sec:D} with the scaled references. Thus $E_\rho=n-(1+\alpha)j+C+C_R-\rho\Xi_{\rm int}+R_i$.
+
+\subsection{Certifying the bands}
+Use the potential construction of Section~\ref{sec:flow} on pairs of sizes, with a tilt of the central size relative to $\xi_+$. This is a fixed budget in each cell. At the ends include the corresponding reference and wall terms. On an exchange put $\beta=E_\rho/D$ and bound $\Delta E_\rho-\beta\Delta D$ at the endpoints of its enclosure for $\beta$. After division by the coarse load this bounds the variation of $I/D$. For ordinary covers cancel the two unchanged exterior contexts, and for boundary covers retain the last three positive sizes and the zero or fork class of the common fine face. The increase of the base weight when replacing one merged size by a smaller piece is nonnegative. It suffices to check this at the two transitions from size one to two and from two to three, because the aggregate is constant for larger sizes within each neighbor class. The same cancellation allows direct comparison of a consecutive exchange, fixing the intervening size to one in the common fine face.
+
+Let $dj,fj$ bound $D$, let $m$ bound $|\delta|$, and let $w_D$ bound the change of $D$ across an exchange, before metric scaling. If $s_\Delta$ bounds the change of $S$, the change in $U$ is at most $(s_\Delta+2mw_D+m^2)/(dj)^2$ by \eqref{eq:U}. For the first two families at most nine fine and eight coarse moment summands are affected by a cover. Their labeled weights are at most half the largest aggregate $b_{\max}$, so across two covers $s_\Delta\le17mb_{\max}$. For the fork the corresponding counts are eight and seven, giving $15mb_{\max}$. At least $b_{\min}/b_{\max}$ of the insertion law can be coupled on matched indices, and the rest has distance at most two. If $J$ bounds the linear exchange numerator per unit distance, $u_+$ bounds $E_\rho/D$ from above, and $\gamma_*$ is the smallest cost apart from symmetric tip exchanges, the resulting comparison is
+\[
+ j\Lip(L_1)\le\frac{J}{d(1-\epsilon)}
+ +\frac{(2-b_{\min}/b_{\max})(\rho+u_+)(s_\Delta+2mw_D+m^2)}
+ {j d^2\gamma_*(1-\epsilon)^2},\qquad \epsilon=m/(dj).
+\]
+The scaled threshold is $\theta b_{\min}/(f(1+\epsilon))$. The load rates have boundary errors divided by $j$, the moment error has an additional $1/j$, and each cell can use the minimum $j$ for its outward bounds. The table gives the exact checks and minimum $j$ used. The contraction choices are detailed in Appendix~\ref{app:metrics}.
+\[
+\begin{array}{lrrr}
+ &\text{cells}&j\text{ at least}&\text{scaled margin exceeds}\\\hline
+ \text{ordinary adjusted}&12&68000&.003\\
+ \text{signed adjusted}&21&19500&.005\\
+ \text{fork adjusted}&23&70000&.002.
+\end{array}
+\]
+The ordinary cells join the preceding preconditioned band $j\ge139n/200$. On $5/4\le n/j\le200/139$ this preceding band uses the original ordinary weights in \eqref{eq:pre}, with $m=.466$ and $s_\Delta=.44$, computed with no zero contribution. With $j\ge5560$, the ordinary load potential and the plain exchange-coupling bound give a scaled margin greater than $.007$ on cells of width $1/4000$ in \file{banda\_ordinaria.py}. At the upper end it joins the chamber band. The signed and fork cells meet the chamber bands directly. The endpoints of all cells and the stipulated lower bounds on $n$ are checked against the asserted rank cutoffs.
+
+For the $k$-Sperner bounds, let $a$ be the first rank in the asserted normalized tail, and choose a later rank $b$ with $N_b>N_a$. Ascending Hall holds below $a$ by the exterior estimates. Unimodality implies that every rank between $a$ and $b$ has size at least $N_a$, and Lemma~\ref{lem:tail-sperner} applies. The comparisons use the data below. The rounded ranks are $a=\lceil a_*n\rceil$, $b=\lfloor b_*n\rfloor$.
+\[
+\begin{array}{lrrrr}
+ \text{row of Theorem~\ref{thm:bands}}&a_*&b_*&x&e^x-1\text{ bounded by}\\\hline
+ A&.657&.780&.909&1.481850\\
+ B,\ n\ge30000&.659&.774&.901&1.4620739\\
+ B,\ n\ge104000&.659&.779&.901&1.4620739\\
+ D&.702&.738&.755&1.1276165
+\end{array}
+\]
+For the upper coefficient use positivity and evaluation at $x$, including the factor $e^{x/2}$ in $B$ and in its upper bound for $D$. For the lower bound retain one histogram. Choose counts of sizes $3,\ldots,6$ by rounding down $n$ times the frequencies in Appendix~\ref{app:cells}. Determine the other two counts by the number of blocks and the support size. In $D$ keep only $T_2$, with coefficient $[w^{n-1}](e^w-1)^{b-1}/2$ in units of $2^n n!$.
+
+For a histogram of $j'$ blocks with counts $m_i$, its contribution is $j'!/\prod_i m_i!(i!)^{m_i}$. In taking logarithms, $Q(m)=\log(m!)-(m+1/2)\log m+m$ is between $11/12$ and one. Indeed with $u=1/(2m+1)$ its increment is $-\sum_{l\ge1}u^{2l}/(2l+1)$, between $-1/(12m(m+1))$ and zero. The factorial loss from the entropy term is therefore at most $61/12+(\sum_i\log m_i-\log j')/2$. For rounding errors $\epsilon_i$ of the counts, if $\delta_j,\delta_n$ are the changes in the prescribed block count and support, then
+\[
+ \epsilon_1=2\delta_j-\delta_n+\sum_{i\ge3}(i-2)\epsilon_i,
+ \qquad \epsilon_2=\delta_n-\delta_j-\sum_{i\ge3}(i-1)\epsilon_i.
+\]
+Substitute these two identities before bounding the derivatives of the entropy terms $x\log(i!x)$. The support change is $-1$ only for $T_2$. The numerical tests use rational logarithm and exponential enclosures. The positive rate gap exceeds the rounding and factorial loss at the minimum order and stays larger, since the only growing allowance is $(5/2)\log n$. The interval between $a_*n$ and $b_*n$ contains at least $\lfloor(b_*-a_*)n\rfloor$ integers. The counts therefore suffice for all $k$ in Theorem~\ref{thm:bands}.
+
+\section{Open problems}
+The proofs leave open strong Sperner for the three classical families in general, in particular for $D_n$, and for the entire colored family $G(p,1,n)$. The corresponding question for arbitrary reducible Coxeter complexes requires control of products beyond the finite cases proved here. Local failures of normalized matching in small ranks prevent an application of the product theorem for globally normalized log-concave posets. A separate question asks whether the weak orders of types $B$ and $D$ are Peck. The face-poset results here give no assertion about that order. For type $A$ weak order, see Gaetz and Gao \cite{GaetzGao}.
+
+\appendix
+\section{Contractions for the adjusted bands}\label{app:metrics}
+In the unweighted cells for $A$ and $B$, the common-deletion losses are at most $1/2$ and $.511$, respectively. For $A$ the normalizer is at least $(n-1)/2-5(k-1)/6$. For $B$ one can use the same floor by leaving out the terminal cut. In $D$ use the metric and loss $17/24$ of Section~\ref{sec:D}. In each case the cover of the common deletion has size $k-1=n-j-1$. The ratio of this size to the floor is bounded at the largest $n/j$ in the cell and the minimum accepted $j$.
+
+For the remaining cells use a path metric on the graph of exchanges. If a pair exchanges $a,b$ at cost $d_0$, the common-mass coupling maintains cost at most $d_0$. With $a,b$ as in Section~\ref{sec:flow}, an unmatched common insertion $y$ from $V'$ can instead be charged to exchanges $a\leftrightarrow y$ and $b\leftrightarrow x$, where $x$ is the insertion from $V$. Put $M_b=\max_x d(b,x)$. The extra distance is at most $\min(1,d(a,y)+M_b-d_0)$, including when $x=b$. A leftover crossed insertion from $V'$ has extra distance at most $(M_b-d_0)_+$. The common-site deficit is at most $[\omega(W,y)-\omega(V,y)]/Z(V)$.
+
+\subsection{Two path metrics}
+For a path give consecutive positions cost $g$ and all others cost one. If $a,b$ are not consecutive, the contribution of the loss of a cut physically adjacent to $a$ is multiplied by $g$. Here the initial cost is one. On an ordinary merge of $x,y$ this gives
+\[
+ \sum_{u\in\{x,y\}}g^{\ind_{u=1}}\left(\frac1{u+1}-\frac1{x+y+1}\right),
+\]
+counting both pieces. With two sizes at least two, convexity at fixed sum gives at most $1/3$. With one singleton it is at most $g/2$ for the costs used here, and with two singletons it is $g/3$. If $a,b$ are consecutive, only their exterior neighbor on the side of $a$ can lose weight. The intermediate size is one. Also couple the two crossed insertions to coalesce. With $A=\omega(V,b)$, $B=\omega(V',a)$ the contribution of the crossed terms in units of $1/Z(V)$ is at most
+\[
+ (tB-A)_+-gtB\le\max(0,(1-g)B-A),\qquad t=Z(V)/Z(V'),
+\]
+by convexity on $0\le t\le1$.
+
+For $A$, take $g=2/3$. The exterior loss is at most $1/6$ if the outer size on the side of $a$ is one, with crossed difference at most $1/10$ in that case. In fact the difference is bounded by $(y-1)/((y+1)(y+2))$ for the other outer size $y$. For larger outer size the exterior loss is at most $1/12$ and the crossed excess at most $1/4$. The sum with the crossed penalty is at most $g/3$. Thus the common-deletion loss divided by the initial cost and by $1/Z(V)$ is at most $1/3$.
+
+For $B$, take $g=.71$. In the nonconsecutive case a zero absorption has one affected old cut of weight at most $1/(x+1)$, with coefficient $g$ when $x=1$. At an ordinary merge with terminal right neighbor, its right decrement is at most $2^{-y}-2^{-(x+y)}$. For $x,y\ge2$, the total is at most $1/3$: for $y\ge3$ use $y/[3(y+3)]+2^{-y}$ and for $y=2$ separate $x=2$ and $x\ge3$. For $x=1$ the weighted loss is at most $g/2$ if $y\ge2$, since $2^{-y-1}\le g/(y+2)$, and at most $5g/12$ if $y=1$. For $y=1,x\ge2$ it is at most $g/2+1/((x+1)(x+2))-g2^{-x-1}<.37$, checked for $x\le7$ and then using $1/90$. In the consecutive case, a terminal $a$ has no common loss. Otherwise an ordinary exterior cut loses at most $1/6$ and the crossed penalty is at most $(1-g)/4$. The crossed weights are equal if both ordinary outer sizes are one, and otherwise $B\le1/4$ if both cuts are ordinary or if $b$ is terminal. If the exterior cut is terminal the loss is at most $2^{-x-1}$ for outer size $x$. For $x\ge2$ use $B\le1/4$, while for $x=1$ the crossed term is at most $.011$: with $y$ the opposite outer size, $B=1/(y+2)$ and $A=2/((y+1)(y+2))$, and the discriminant of $.011 u^2-(.29-.011)u+2$ is negative. Thus the loss in this case is at most $1/4+.011<.37g$. These cases prove the loss $.37$ per unit of initial cost.
+
+\subsection{The fork metric}
+For the path nodes $2,3,\ldots,n-1$ take consecutive cost $g=.72$ and otherwise one. A tip and the junction $2$ have cost $e_*=.575$, a tip and another path node cost $b_*=.64$, and two tips have cost $2b_*-1$. These node costs satisfy the triangle inequality. The common-deletion loss coefficient is at most $e_*$. The following check proves the claim and specifies the boundary cases of the coupling.
+
+Two tips have identical insertion laws on common sites. With $a$ a tip and $b=2$, there is no common loss and the crossed numerator is at most $(1-e_*)/2<e_*^2$. If $a$ is a tip and $b>2$, the additive metric with individual tip cost $2b_*-1$ dominates this metric and has the same initial cost $b_*$. The additive calculation of Section~\ref{sec:D} then gives numerator at most $1/6+(1-b_*)/2$ if the junction is retained, $2/(m+1)-1/(m+2)-b_*2^{-m}$ if a component of size $m\ge2$ receives its first tip, and $1/4+(1-b_*)/4$ if it receives its second. All are at most $e_*b_*$.
+
+If $a=2$ and $b$ is a tip, write $R$ for the omitted path length to the right of $2$. If the other tip is free, the common tip loss has coefficient at most $b_*$ and the positive crossed penalty has coefficient at most $b_*-e_*$. The numerator is at most
+\[
+ b_*\bigl(1/2-1/(R+3)\bigr)+1/((R+2)(R+3))
+                  +(b_*-e_*)\,2/((R+2)(R+3)).
+\]
+For $R=0,1$ substitute directly. For $R\ge2$ the first two terms are at most $b_*/2$, and the last at most $(b_*-e_*)/10$. The total is at most $e_*^2$. If the other tip is omitted the common loss is at most $1/4$ and the crossed penalty at most $(b_*-e_*)/2$.
+
+For consecutive path nodes $a,b$, the exterior common loss is at most $1/6$ unless $a=2$. If the outward component already reaches the junction, both tips together lose at most $2/12$ when both are free, and a single free tip at most $1/8$ otherwise. Add $(1-g)/2$ for the crossed term. For $a=2,b=3$ with two free tips, use the coefficient $e_*+1-g$ on their total loss $1/3$, and crossed weight at most $1/3$. With one free tip use loss $1/4$ and crossed weight at most $1/2$. All these amounts are at most $e_*g$.
+
+In the other cases $a$ is a path node and $d_0=M_b$, so the common losses are weighted by $d(a,y)$ and there is no positive crossed penalty. Two ordinary flanks give at most $.36$. At $a>2$, if the new component reaches the junction without tips, the bound is
+\[
+ \ell b_* /(L+2)+w_R/(R+2)-(\ell b_*+w_R)/(L+R+3),
+\]
+where $L\ge1$, $\ell$ counts common tips, and $w_R=g$ if $R=0$, one otherwise. For $R=0$ it is at most $g/2$, and for $R\ge1$ it is at most $\max(1,\ell b_*)/3$ by the endpoint comparison at fixed $L+R$. With one attached tip, add at most $b_*/4$ to $.36$ if the other tip is common, and nothing if it is exclusive. With both attached, only the ordinary side contributes. A special flank of a disjoint component touching two isolated tips or a $D$ component has old weight at most $1/6$, and $b$ then lies on the path. For $a=2$ with both tips free the two losses together, including the path-side decrement, are bounded by $2e_*(1/2-1/(R+3))+1/(R+2)-1/(R+3)\le e_*$. With one free tip the loss is at most $e_*/2+1/4$. With no free tips it is at most $.36$. The total is at most $e_*$ for a path exchange and $e_*b_*$ for a mixed exchange in these remaining cases. Summing common deletions gives $\theta\ge1-e_*(k-1)/Z_*$.
+
+In the interval checks, a consecutive path pair has an intervening unit block. For a mixed exchange involving the junction, the fine last ordinary size is two in $T_1$ and one in $T_2$. The template compares the appropriate two merges with these sizes fixed. The two tip choices have identical loads, so the smaller tip-to-tip cost does not enter the remainder bound.
+
+\section{Parameters of the band certificates}\label{app:cells}
+The first column in each list is the upper endpoint of a cell for $n/j$. The lower endpoint is the preceding upper endpoint, or the start recorded in the column heading. All endpoints are included. The second column is the load parameter $\rho$ of Section~\ref{sec:tuned}.
+\[\begin{array}{rr@{\qquad}rr@{\qquad}rr}
+A\ (\text{start }1.438) & \rho & B\ (\text{start }1.221) & \rho & D\ (\text{start }1.205) & \rho\\\hline
+1.45 & 1.20 & 1.245 & .545 & 1.225 & .50\\
+1.46 & 1.23 & 1.265 & .605 & 1.245 & .548\\
+1.47 & 1.27 & 1.285 & .669 & 1.27 & .616\\
+1.475 & 1.30 & 1.31 & .73 & 1.295 & .689\\
+1.4775 & 1.305 & 1.335 & .80 & 1.32 & .758\\
+1.48 & 1.31 & 1.36 & .88 & 1.345 & .832\\
+1.4815 & 1.324 & 1.3863 & .96 & 1.36 & .89\\
+1.49 & 1.342 & 1.41 & 1.04 & 1.365 & .925\\
+1.50 & 1.371 & 1.435 & 1.12 & 1.37 & .941\\
+1.51 & 1.40 & 1.445 & 1.18 & 1.375 & .955\\
+1.52 & 1.44 & 1.45 & 1.206 & 1.38 & .973\\
+1.523 & 1.461 & 1.46 & 1.235 & 1.385 & .988\\
+ &  & 1.464 & 1.258 & 1.39 & 1.004\\
+ &  & 1.468 & 1.273 & 1.392 & 1.016\\
+ &  & 1.4775 & 1.308 & 1.394 & 1.022\\
+ &  & 1.485 & 1.329 & 1.395 & 1.028\\
+ &  & 1.495 & 1.358 & 1.397 & 1.032\\
+ &  & 1.504 & 1.389 & 1.3985 & 1.038\\
+ &  & 1.514 & 1.426 & 1.399 & 1.041\\
+ &  & 1.516 & 1.453 & 1.407 & 1.06\\
+ &  & 1.51746 & 1.4575 & 1.413 & 1.075\\
+ &  &  &  & 1.419 & 1.096\\
+ &  &  &  & 1.4246 & 1.117\\
+\end{array}\]
+The ordinary size classes are $1,\ldots,6,[7,\infty)$. For the signed cells the tail starts at six through $\xi_+=1.435$ and at seven thereafter. In the fork cells through $1.399$, the tail starts at $6,7,8,9,10$ according as the upper endpoint is at most $1.36,1.385,1.395,1.3985,1.399$, respectively. In the later fork cells it starts at eight through $1.419$ and at ten in the last cell. The weighted metrics apply to cells beginning at or above $1.4815$ in $A$, $1.468$ in $B$, and $1.399$ in $D$.
+
+The four rows used in the coefficient comparisons have the following frequencies in sizes $3$ to $6$, before rounding.
+\[
+\begin{array}{lrrrr}
+ A&.026743450&.003472299&.000360667&.000031219\\
+ B\ (n\ge30000)&.028036467&.003758818&.000403152&.000067000\\
+ B\ (n\ge104000)&.026957650&.003519037&.000367498&.000031982\\
+ D&.036136852&.005798476&.000744333&.000079623
+\end{array}
+\]
+
+\section{Finite certificates and replay}\label{app:replay}
+The verification package preserves the inputs and implementations used for the numerical inequalities. It contains the earlier ordinary proof and its checks as an archival dependency. A clean replay verifies the fixed windows, their finite residual inventories, the color endpoints, the six exceptional diagrams and six products, and the band comparisons. Rational logs and the synthetic size classes are used in the interval checks. Printed decimal ratios are summaries of exact comparisons.
+
+For a direct finite test, construct the orbit network of Section~\ref{sec:flow}. In the three intermediate signed cases accepted by the C++ verifier, scaling proposes positive integer factors $a_b$ for the target orbits. A source orbit sends its entire integer mass to the neighbors in proportion to their $a_b$. For each target, the verifier bounds each such rational contribution from above by an integer multiple of a common reciprocal scale, then compares the sum with the exact capacity. Rescaling of the original orbit masses uses a common denominator and their rank ratio is checked separately. Numerical proposals do not enter the certificate test. All other supplied certificates consist of integers or rationals and are checked without optimization.
+
+For a histogram certificate, fix the multiplicities of block sizes and, when marked, the last size and the zero size. A block can assign nonnegative credit to another block or to the zero. Send each credit to the adjacent merge in the direction of its recipient. The total fine load is its histogram sum. In a coarse split, pair the two orientations: all credits to other blocks appear once in the pair, and credits to its splitting neighbor appear as their sum. Thus the coarse totals depend only on the histogram and on the marked data. The additional prefix-potential certificates use an edge of the form
+\[
+ v_h(x,y)+\Phi_h(u+e_x,y)-\Phi_h(u,x),
+ \qquad \Phi_h(u,x)=\sum_t u_t M_h(x,t),
+\]
+where $h$ is the full histogram and $u$ the prefix histogram. The prefix terms telescope on the fine word, and the coarser total again uses the two orientations together. Nonnegativity is checked by minimizing over allowed prefix counts. For an extremal fine sum, retain both its last block and the remaining histogram in the dynamic program. Appending a size changes load by its adjacent term. Runs of singletons can be shortened by charging the removed $(1,1)$ terms separately. This preserves the first and last size of each run and hence preserves both extremal bounds. In the fork, the type and the marked last and zero sizes are part of the state. The numerical search that originally found the coefficients is outside the replay.
+
+\section{The ordinary input}\label{app:ordinary}
+For completeness we summarize the earlier type $A$ proof used here. In the recurrence of Section~\ref{sec:outside} with $a=.4$, let $b_0=1-a$. The bounds $0<\beta_s<b_0^s/4$ follow by splitting the integral at $a$ for odd $s$, and using $\beta_1<.043$, $\beta_2<.084$ and $|z-a|\le b_0$ for the upper bounds. They give $Ab_0^{s+1}<G_s(v)\le M$ for $0\le v\le M$. The change across a split is
+\[
+ V(x,y;v)+\bigl(G_y(G_x(v))-G_{x+y}(v)\bigr)J(w)
+\]
+for the suffix $w$. The state difference is nonnegative by the lower bound on $G_y$, and $J$ lies in $[-.001,.723]$ by its suffix recurrence. The finite moment comparison uses the first ten indices for the invariant interval and geometric decay thereafter. Hence $D(b)-D(c)\ge-.001M$, and \eqref{eq:ordinary-outside} gives descending Hall at $t\le-.387$ by normalizing the columns.
+
+For ascent, add labeled weight $h=.15817$ at a final merge into a fine word ending in a singleton. The three lower terminal contributions, for coarse last size one, two or at least three, are $\lambda G_1(M)-h$, $\lambda G_2(M)+2h$ and $\lambda A b_0^4+3h$. In the third case the lower bound $\lambda A b_0^{s+1}+sh$ is increasing for $s\ge3$. At $t=.3245$ each contribution plus $At$ exceeds $1.41$. If a coarse last size of at least two splits at the end into $(x,1)$, subtract $h$ from that lower bound and compare with the sharper split increment $.95$. This yields ascending Hall. The finite rational inequalities are those of \file{verify\_shifted\_weights.py}.
+
+For $n\ge155$ inside $-.387<t<.3245$, apply $\varphi_0$ with the ordinary weights of Section~\ref{sec:weights}. The harmonic decomposition is the ordinary part of Section~\ref{sec:B}. The ordinary interval check gives $b_{\min}\ge.538687$, $\Lip(E)\le.043247$, $\Lip(D)\le.475824$ and $-.010200\le\delta\le.465624$. The load potentials bound $D$ and $E$ by a rate plus a constant. For $n>3000$ the coarse lower bound is $d/j\ge.209428$, the upper bound is $D_f/j\le.276064$, and one may use $|E|/j\le.003851$, $|T|/j\le.099847$ and $\Lip(T)/j\le.005607$. The ordinary contraction gives $\theta\ge19/40$ there. Substitution in the difference of $1+E/D-T/D^2+Q$ yields $j\Lip(L_0)<.384$ and threshold greater than $.926$. For $155\le n\le3000$ the same comparison is checked individually on the 1460 window pairs. For $n\le154$, the ordinary degree and weight bounds of \cite{Rossi,Aguilera} leave 33 residual pairs after the exterior comparisons. The supplied rank and histogram tests regenerate that inventory, verify 29 stored certificates, and generate and accept four integer-scaled composition flows. The archival proof spells out the ordinary edge inequalities and all the interval tables used by these routines.
+
+\begin{thebibliography}{99}
+\bibitem{Aguilera} A. Aguilera, \emph{Hall's Condition and the Sperner Property for the Permutohedron}, version 1.1.1, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.24641338}{doi:10.5281/zenodo.24641338}.
+\bibitem{GaetzGao} C. Gaetz and Y. Gao, A combinatorial $\mathfrak{sl}_2$-action and the Sperner property for the weak order, \emph{Proc. Amer. Math. Soc.} \textbf{148} (2020), 1--7.
+\bibitem{Miller} A. R. Miller, Walls in Milnor fiber complexes, \emph{Doc. Math.} \textbf{23} (2018), 1247--1261.
+\bibitem{Rossi} G. Rossi, Hall's condition between adjacent levels of the face lattice of the permutohedron, \href{https://arxiv.org/abs/2611.34537}{arXiv:2611.34537}, November 2026.
+\bibitem{SavageVisontai} C. D. Savage and M. Visontai, The $\mathbf{s}$-Eulerian polynomials have only real roots, \emph{Trans. Amer. Math. Soc.} \textbf{367} (2015), 1441--1466.
+\end{thebibliography}
+\end{document}
